@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>404 — Startup Garage</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#5458FF">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --blue:#5458FF; --blue-600:#4347F0; --blue-50:#F0F1FF; --ink:#0B0C16; --muted:#6A6E82; --line:#E7E8F0; --bg:#fff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --blue-50:#1A1C3A; --ink:#F4F5FB; --muted:#9A9EB4; --line:#262840; --bg:#0B0C16; }
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+      font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--ink);
+    }
+    header { padding: 20px clamp(16px, 4vw, 56px); }
+    header img { display: block; height: 33px; width: auto; }
+    .logo--night { display: none; }
+    @media (prefers-color-scheme: dark) { .logo--day { display: none; } .logo--night { display: block; } }
+    main {
+      flex: 1; display: grid; place-content: center; justify-items: center; text-align: center;
+      padding: 24px clamp(16px, 4vw, 56px) 80px; gap: 16px;
+      background: radial-gradient(60% 50% at 50% 40%, var(--blue-50), transparent 70%);
+    }
+    .code {
+      font-size: clamp(96px, 24vw, 220px); font-weight: 700; line-height: .9; letter-spacing: -.04em;
+      color: var(--blue);
+    }
+    h1 { font-size: clamp(24px, 4vw, 38px); font-weight: 600; letter-spacing: -.02em; }
+    p { max-width: 440px; color: var(--muted); font-size: 17px; line-height: 1.5; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; padding: 14px 26px; border-radius: 999px;
+      font: inherit; font-weight: 600; font-size: 16px; text-decoration: none;
+      border: 1.5px solid var(--blue); transition: background .2s, transform .2s;
+    }
+    .btn--primary { background: var(--blue); color: #fff; }
+    .btn--primary:hover { background: var(--blue-600); transform: translateY(-1px); }
+    .btn--ghost { color: var(--blue); }
+    .btn--ghost:hover { background: var(--blue-50); }
+    .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" aria-label="Startup Garage">
+      <img class="logo--day" src="/assets/logo.svg" alt="Startup Garage" width="112" height="33">
+      <img class="logo--night" src="/assets/logo-light.svg" alt="" aria-hidden="true" width="112" height="33">
+    </a>
+  </header>
+  <main>
+    <div class="code" aria-hidden="true">404</div>
+    <h1 id="t">Sahifa topilmadi</h1>
+    <p id="d">Bu manzil mavjud emas yoki sahifa ko‘chirilgan. Bosh sahifadan davom eting.</p>
+    <div class="actions">
+      <a class="btn btn--primary" id="home" href="/uz/">Bosh sahifaga</a>
+      <a class="btn btn--ghost" id="startups" href="/uz/startups/">Rezidentlar</a>
+    </div>
+  </main>
+  <script>
+    // nginx serves this file at the broken URL, so the language comes from the path
+    if (location.pathname.indexOf("/en/") === 0 || location.pathname === "/en") {
+      document.documentElement.lang = "en";
+      document.title = "404 — Startup Garage";
+      t.textContent = "Page not found";
+      d.textContent = "This address doesn’t exist or the page has moved. Carry on from the home page.";
+      home.textContent = "Back to home"; home.href = "/en/";
+      startups.textContent = "Residents"; startups.href = "/en/startups/";
+    }
+  </script>
+</body>
+</html>
