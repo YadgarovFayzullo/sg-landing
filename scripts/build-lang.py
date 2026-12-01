@@ -7,6 +7,7 @@ import re, os, shutil, sys, json, html as H
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_content
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STANDALONE = ['venture-builders']
 SLUGS = ['services', 'for-partners', 'portfolio', 'books', 'media', 'grand-demo-day', 'branches', 'sg-women', 'events', 'blog', 'team']
 LANGS = ['uz', 'en']
 SITE = 'https://startupgarage.uz'
@@ -288,6 +289,9 @@ def main():
     SITEDATA = site_content.Site(site_content.load(), T)
     for lang in LANGS:
         shutil.rmtree(os.path.join(ROOT, lang), ignore_errors=True)
+    # standalone pages (own styles, uz only): venture-builders/ -> uz/venture-builders/
+    for page in STANDALONE:
+        shutil.copytree(os.path.join(ROOT, page), os.path.join(ROOT, 'uz', page))
     sp0 = src('portfolio')
     mq_html = fill_mq(open(sp0, encoding='utf-8').read())
     open(sp0, 'w', encoding='utf-8').write(mq_html)
