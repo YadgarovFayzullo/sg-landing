@@ -179,7 +179,7 @@ def rewrite(html, lang, slug, page=None):
     html = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{H.escape(t["description"], quote=True)}">', html, count=1)
     html = html.replace('</head>', alt + block + '</head>', 1)
     # SQB Ventures page exists in uz only: every language links to it
-    html = html.replace('<a href="/blog">Blog</a>', '<a href="/blog">Blog</a>\n        <a href="/uz/sqb-ventures/">SQB Ventures</a>')
+    html = html.replace('<a href="/blog">Blog</a>', '<a href="/blog">Blog</a>\n        <a href="/uz/sqb-ventures/">' + ('Multiplier' if lang == 'en' else 'Multiplikator') + '</a>')
     slugs = '|'.join(SLUGS)
     html = re.sub(rf'href="/({slugs})(#[^"]*)?"', lambda m: f'href="/{lang}/{m.group(1)}/{m.group(2) or ""}"', html)
     html = re.sub(r'href="/(blog/[^"]+)"', rf'href="/{lang}/\1"', html)
