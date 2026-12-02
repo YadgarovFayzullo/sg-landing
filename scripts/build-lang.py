@@ -7,7 +7,7 @@ import re, os, shutil, sys, json, html as H
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_content
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STANDALONE = ['venture-builders']
+STANDALONE = ['venture-builders', 'sqb-ventures']
 SLUGS = ['services', 'for-partners', 'portfolio', 'books', 'media', 'grand-demo-day', 'branches', 'sg-women', 'events', 'blog', 'team']
 LANGS = ['uz', 'en']
 SITE = 'https://startupgarage.uz'
