@@ -47,13 +47,13 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 header.top img{display:block;height:33px;width:auto}
 .back{font-size:14px;font-weight:600;color:var(--blue);text-decoration:none}
 .back:hover{text-decoration:underline}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:999px;border:1.5px solid var(--blue);font:inherit;font-size:16px;font-weight:600;line-height:24px;text-decoration:none;cursor:pointer;background:transparent;color:var(--blue);transition:background .3s var(--ease),transform .3s var(--ease),opacity .3s var(--ease)}
-.btn:hover{background:var(--blue-50)}
-.btn:active{transform:scale(.98)}
-.btn:focus-visible,.opt:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
-.btn--primary{background:var(--blue);color:#fff}
-.btn--primary:hover{background:var(--blue-600)}
-.btn[disabled]{opacity:.4;pointer-events:none}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:999px;border:1.5px solid var(--blue);font:inherit;font-size:16px;font-weight:600;line-height:24px;text-decoration:none;cursor:pointer;background:transparent;color:var(--blue);transition:background .3s var(--ease),transform .3s var(--ease),opacity .3s var(--ease)}
+.pbtn:hover{background:var(--blue-50)}
+.pbtn:active{transform:scale(.98)}
+.pbtn:focus-visible,.opt:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.pbtn--primary{background:var(--blue);color:#fff}
+.pbtn--primary:hover{background:var(--blue-600)}
+.pbtn[disabled]{opacity:.4;pointer-events:none}
 .hero{padding:clamp(40px,7vw,88px) 0 clamp(40px,6vw,72px)}
 .eyebrow{display:inline-block;font-size:14px;font-weight:600;color:var(--blue);background:var(--blue-50);padding:4px 12px;border-radius:999px;margin-bottom:24px}
 .hero h1{max-width:680px;margin-bottom:24px}
@@ -83,7 +83,7 @@ fieldset{border:0}
 .opt:has(input:checked){border-color:var(--blue);background:var(--blue-50)}
 .opt span{line-height:24px}
 .opt small{display:block;color:var(--muted);font-size:14px;line-height:20px}
-.nav{display:flex;justify-content:space-between;gap:12px;margin-top:32px}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin-top:32px}
 .hidden{display:none!important}
 /* result */
 .res h2{margin-bottom:8px}
@@ -110,7 +110,7 @@ footer{padding:32px 0;border-top:1px solid var(--line);font-size:14px;color:var(
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{transform:none}.bar i,.btn,.opt{transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.reveal{transform:none}.bar i,.pbtn,.opt{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -126,7 +126,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <span class="eyebrow">Sinov metodologiyasi · SQB Ventures mezonlari asosida</span>
     <h1>Startapingiz SQB Ventures fokusiga mosmi?</h1>
     <p class="lead">Fond fokusiga moslikni va investitsiyaga dastlabki tayyorgarlikni alohida tekshiring. Natijada sabab, kuchli tomonlar va keyingi qadamlar ko‘rsatiladi.</p>
-    <a class="btn btn--primary" href="#check" id="startBtn">Tekshirishni boshlash →</a>
+    <a class="pbtn pbtn--primary" href="#check" id="startBtn">Tekshirishni boshlash →</a>
     <p class="note">Taxminan 5 daqiqa. Javoblar brauzeringizda qoladi va hech qayerga yuborilmaydi. Natija investitsiya kafolati emas.</p>
   </div>
 </section>
@@ -172,9 +172,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <p class="q-hint" id="qhint"></p>
           <div class="opts" id="qopts"></div>
         </fieldset>
-        <div class="nav">
-          <button class="btn" type="button" id="prev">← Orqaga</button>
-          <button class="btn btn--primary" type="button" id="next" disabled>Keyingisi →</button>
+        <div class="qnav">
+          <button class="pbtn" type="button" id="prev">← Orqaga</button>
+          <button class="pbtn pbtn--primary" type="button" id="next" disabled>Keyingisi →</button>
         </div>
       </div>
       <div class="res hidden" id="result" tabindex="-1"></div>
@@ -400,7 +400,7 @@ function showResult() {
     (tips.length ? "<div class=\"res-block\"><div class=\"kicker\">Keyingi aniq qadamlar</div><ul>" + li(tips) + "</ul></div>" : "") +
     "<div class=\"res-block\"><div class=\"kicker\">Qayta baholash uchun dalillar</div><ul>" + li(evidence) + "</ul></div>" +
     "<p class=\"disc\">Bu natija investitsiya kafolati yoki olish ehtimoli emas. U platformaning sinov metodologiyasi bo‘lib, SQB Ventures ning rasmiy skoring modeli hisoblanmaydi. Investitsiya bo‘yicha yakuniy qaror chuqur tekshiruv, bitim shartlarini kelishish va tegishli tasdiqlash jarayonlaridan keyin qabul qilinadi.</p>" +
-    "<div class=\"actions\"><button class=\"btn btn--primary\" type=\"button\" id=\"again\">Qayta o‘tish</button><a class=\"btn\" href=\"/uz/\">Bosh sahifa</a></div>";
+    "<div class=\"actions\"><button class=\"pbtn pbtn--primary\" type=\"button\" id=\"again\">Qayta o‘tish</button><a class=\"pbtn\" href=\"/uz/\">Bosh sahifa</a></div>";
   $("quiz").classList.add("hidden"); R.classList.remove("hidden"); R.focus({ preventScroll: true });
   $("panel").scrollIntoView({ block: "start", behavior: "smooth" });
   $("again").addEventListener("click", () => { Object.keys(ans).forEach(k => delete ans[k]); i = 0; R.classList.add("hidden"); $("quiz").classList.remove("hidden"); render(); $("panel").scrollIntoView({ block: "start" }); });

@@ -178,6 +178,8 @@ def rewrite(html, lang, slug, page=None):
     html = re.sub(r'<title>.*?</title>', lambda m: f'<title>{H.escape(t["title"], quote=False)}</title>', html, count=1, flags=re.S)
     html = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{H.escape(t["description"], quote=True)}">', html, count=1)
     html = html.replace('</head>', alt + block + '</head>', 1)
+    # SQB Ventures page exists in uz only: every language links to it
+    html = html.replace('<a href="/blog">Blog</a>', '<a href="/blog">Blog</a>\n        <a href="/uz/sqb-ventures/">SQB Ventures</a>')
     slugs = '|'.join(SLUGS)
     html = re.sub(rf'href="/({slugs})(#[^"]*)?"', lambda m: f'href="/{lang}/{m.group(1)}/{m.group(2) or ""}"', html)
     html = re.sub(r'href="/(blog/[^"]+)"', rf'href="/{lang}/\1"', html)
@@ -284,14 +286,48 @@ def write_moved(path, to):
         f'  <meta http-equiv="refresh" content="0; url={url}">\n  <script>location.replace({json.dumps(to)} + location.hash)</script>\n'
         f'</head><body><a href="{url}">{url}</a></body></html>\n')
 
+NAV_CSS = ''.join(f'<link rel="stylesheet" href="/css/{c}.css?v=20261110b">\n' for c in ('tokens', 'base', 'nav'))
+NAV_JS = """<script>
+(function () {
+  var nav = document.getElementById('nav'), burger = document.getElementById('burger');
+  burger.addEventListener('click', function () {
+    var open = !nav.classList.contains('is-open');
+    nav.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('#mobileMenu a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); }); });
+  document.querySelectorAll('.nav__dd').forEach(function (dd) {
+    var b = dd.querySelector('.nav__dd-btn');
+    function close() { dd.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); }
+    b.addEventListener('click', function () { var o = !dd.classList.contains('is-open'); dd.classList.toggle('is-open', o); b.setAttribute('aria-expanded', String(o)); });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  });
+})();
+</script>
+"""
+
+def standalone_pages():
+    """Own-styled pages (venture-builders/, sqb-ventures/, uz only) -> uz/<page>/ with the site navbar of the inner pages."""
+    inner = open(os.path.join(ROOT, 'uz', 'services', 'index.html'), encoding='utf-8').read()
+    header = re.search(r'<header class="nav nav--page".*?</header>', inner, re.S).group(0)
+    header = header.replace('class="nav__logo" href="#"', 'class="nav__logo" href="/uz/"')
+    for page in STANDALONE:
+        html = open(os.path.join(ROOT, page, 'index.html'), encoding='utf-8').read()
+        html = re.sub(r'<header class="top">.*?</header>', '', html, flags=re.S)
+        html = re.sub(r'<nav class="snav".*?</nav>', '', html, count=1, flags=re.S)  # the page's own bar: the site navbar replaces it
+        html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + NAV_CSS + '<style>body{padding-top:108px}@media(max-width:640px){body{padding-top:100px}}</style>', 1)
+        html = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + header, html, count=1)
+        html = html.replace('</body>', NAV_JS + '</body>', 1)
+        out = os.path.join(ROOT, 'uz', page)
+        os.makedirs(out, exist_ok=True)
+        open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(html)
+
 def main():
     global SITEDATA
     SITEDATA = site_content.Site(site_content.load(), T)
     for lang in LANGS:
         shutil.rmtree(os.path.join(ROOT, lang), ignore_errors=True)
     # standalone pages (own styles, uz only): venture-builders/ -> uz/venture-builders/
-    for page in STANDALONE:
-        shutil.copytree(os.path.join(ROOT, page), os.path.join(ROOT, 'uz', page))
     sp0 = src('portfolio')
     mq_html = fill_mq(open(sp0, encoding='utf-8').read())
     open(sp0, 'w', encoding='utf-8').write(mq_html)
@@ -376,6 +412,7 @@ def main():
                 out = os.path.join(ROOT, lang, 'startups', st['slug'], 'index.html')
                 os.makedirs(os.path.dirname(out), exist_ok=True)
                 open(out, 'w', encoding='utf-8').write(rewrite(page, lang, f'startups/{st["slug"]}', meta)); n += 1
+    standalone_pages()
     sitemap([(p['slug'], p['date']) for p in posts],
             [(s['number'], (s.get('updatedAt') or LASTMOD)[:10]) for s in SITEDATA.seasons],
             [(st['slug'], (st.get('updatedAt') or LASTMOD)[:10]) for st in SITEDATA.startups])

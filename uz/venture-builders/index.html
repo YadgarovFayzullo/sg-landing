@@ -2,6 +2,10 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
+<link rel="stylesheet" href="/css/tokens.css?v=20261110b">
+<link rel="stylesheet" href="/css/base.css?v=20261110b">
+<link rel="stylesheet" href="/css/nav.css?v=20261110b">
+<style>body{padding-top:108px}@media(max-width:640px){body{padding-top:100px}}</style>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="canonical" href="https://startupgarage.uz/uz/venture-builders/">
@@ -61,11 +65,11 @@ small{font-size:14px;line-height:1.45}
 .head{margin-bottom:44px}
 
 /* tugma */
-.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;font-size:16px;transition:background var(--t),transform var(--t),box-shadow var(--t)}
-.btn svg{width:18px;height:18px;transition:transform var(--t)}
-.btn:hover{background:var(--blue-600);box-shadow:0 10px 24px -12px rgba(84,88,255,.7)}
-.btn:hover svg{transform:translateX(3px)}
-.btn:active{transform:scale(.98)}
+.pbtn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;font-size:16px;transition:background var(--t),transform var(--t),box-shadow var(--t)}
+.pbtn svg{width:18px;height:18px;transition:transform var(--t)}
+.pbtn:hover{background:var(--blue-600);box-shadow:0 10px 24px -12px rgba(84,88,255,.7)}
+.pbtn:hover svg{transform:translateX(3px)}
+.pbtn:active{transform:scale(.98)}
 .btn-sm{height:42px;padding:0 20px;font-size:15px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
 
@@ -92,13 +96,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;line-height:1;letter-spacing:.02em}
-.logo svg{width:30px;height:29px}
-.nav-links{display:flex;gap:28px;font-size:15px;color:var(--ink-2)}
-.nav-links a{transition:color var(--t)}
-.nav-links a:hover{color:var(--blue)}
+.snav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.snav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.slogo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;line-height:1;letter-spacing:.02em}
+.slogo svg{width:30px;height:29px}
+.snav-links{display:flex;gap:28px;font-size:15px;color:var(--ink-2)}
+.snav-links a{transition:color var(--t)}
+.snav-links a:hover{color:var(--blue)}
 
 /* hero */
 .hero{padding:clamp(48px,7vw,96px) 0 var(--sec)}
@@ -200,7 +204,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 
 /* ariza */
 .apply{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
-.apply .btn{margin-top:32px}
+.apply .pbtn{margin-top:32px}
 .steps{display:grid;gap:10px}
 .steps li{display:flex;align-items:center;gap:16px;background:var(--ink-card);border-radius:var(--r-md);padding:16px 18px}
 .steps .num{background:#23254A;color:#fff;box-shadow:none}
@@ -227,7 +231,7 @@ footer a:hover{color:var(--blue)}
 
 /* planshet */
 @media(max-width:1000px){
-  .nav-links{display:none}
+  .snav-links{display:none}
   .hero-grid,.apply{grid-template-columns:1fr}
   .jr{grid-template-columns:1fr}
   .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -240,7 +244,7 @@ footer a:hover{color:var(--blue)}
   :root{--pad:20px;--gap:12px}
   .head{margin-bottom:32px}
   .lead{font-size:17px}
-  .btn{width:100%;justify-content:center}
+  .pbtn{width:100%;justify-content:center}
   .btn-sm{width:auto;height:38px;padding:0 16px;font-size:14px}
   .grid3{grid-template-columns:1fr}
   .grid4{gap:10px}
@@ -281,20 +285,40 @@ footer a:hover{color:var(--blue)}
 </style>
 </head>
 <body>
-
-<nav class="nav" aria-label="Asosiy">
-  <div class="wrap">
-    <a href="#" class="logo" aria-label="Startup Garage"><svg viewBox="0 0 30 29" aria-hidden="true"><path fill="#5458FF" d="M29.87 20.05v8.66H0v-8.88l4.62 1v3.8h20.62v-1.4l-11.54-2.5-2.7-.6-9.25-2-1.75-.38v-4.2l2.87.63 8.13 1.77 3.52.76 15.35 3.34Z"/><path fill="#5458FF" d="M29.87 6.6V0H0v11.44l29.87 6.5V8.68l-4.4-.96-3.74-.81v3.78l3.2.7.31.06v1.29L4.62 8.26V4.07h20.62v1.52l4.63 1.01Z"/></svg><span>STARTUP<br>GARAGE</span></a>
-    <div class="nav-links">
-      <a href="#yol">Qanday bo‘ladi</a>
-      <a href="#ritm">Hafta</a>
-      <a href="#beradi">Imkoniyatlar</a>
-      <a href="#kim">Kim kerak</a>
-      <a href="#savollar">Savollar</a>
+<header class="nav nav--page" id="nav">
+    <div class="testbar" role="status"><span class="testbar__dot" aria-hidden="true"></span>Sayt test rejimida ishlamoqda — ba’zi ma’lumotlar o‘zgarishi mumkin</div>
+    <div class="nav__inner">
+      <a class="nav__logo" href="/uz/" aria-label="Startup Garage"><img class="logo logo--day" src="/assets/logo.svg" alt="Startup Garage" width="112" height="33"></a>
+      <nav class="nav__links" aria-label="Asosiy menyu">
+        <a href="https://sgfounders.school/?utm_source=startupgarage" target="_blank" rel="noopener">Founders Community</a>
+        <div class="nav__dd is-current"><button type="button" class="nav__dd-btn" aria-haspopup="true" aria-expanded="false">Kompaniya <svg class="nav__caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav__menu"><a href="/uz/services/" aria-current="page">Xizmatlar</a><a href="/uz/for-partners/">Hamkorlarga</a><a href="/uz/sg-women/">SG Women</a><a href="/uz/grand-demo-day/">Grand Demo Day</a><a href="/uz/media/">Media</a><a href="/uz/branches/">Filiallar</a><a href="/uz/books/">Kitoblar</a><a href="/uz/team/">Jamoa</a></div></div>
+        <a href="/uz/portfolio/">Portfolio</a>
+        <a href="/uz/blog/">Blog</a>
+        <a href="/uz/sqb-ventures/">SQB Ventures</a>
+      </nav>
+      <a class="btn btn--primary btn--sm nav__cta" href="https://resident.startupgarage.uz" target="_blank" rel="noopener">Rezident bo‘lish <span class="btn__arrow" aria-hidden="true">→</span></a>
+      <button class="nav__burger" id="burger" aria-label="Menyu" aria-expanded="false"><span></span><span></span></button>
     </div>
-    <a href="#ariza" class="btn btn-sm">Ariza topshirish</a>
-  </div>
-</nav>
+    <div class="nav__mobile" id="mobileMenu">
+      <a href="https://sgfounders.school/?utm_source=startupgarage" target="_blank" rel="noopener">Founders Community</a>
+      <p class="nav__group">Kompaniya</p>
+      <a class="nav__sub" href="/uz/services/" aria-current="page">Xizmatlar</a>
+      <a class="nav__sub" href="/uz/for-partners/">Hamkorlarga</a>
+      <a class="nav__sub" href="/uz/sg-women/">SG Women</a>
+      <a class="nav__sub" href="/uz/grand-demo-day/">Grand Demo Day</a>
+      <a class="nav__sub" href="/uz/media/">Media</a>
+      <a class="nav__sub" href="/uz/branches/">Filiallar</a>
+      <a class="nav__sub" href="/uz/books/">Kitoblar</a>
+      <a class="nav__sub" href="/uz/team/">Jamoa</a>
+      <a href="/uz/portfolio/">Portfolio</a>
+      <a href="/uz/blog/">Blog</a>
+        <a href="/uz/sqb-ventures/">SQB Ventures</a>
+      <div class="nav__soc"><a href="https://t.me/startupgarage_uz" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.5 4.5 2.9 11.7c-.8.3-.8 1.4 0 1.7l4.6 1.4 1.8 5.4c.2.6 1 .8 1.4.3l2.6-2.5 4.6 3.4c.6.4 1.4.1 1.6-.6l3-14.5c.2-.8-.6-1.4-1-.8Zm-3.6 3.6-8.4 7.6-.3 3.2-1.4-4.4 10.1-6.4Z"/></svg></a><a href="https://www.instagram.com/startupgarage_uz/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a><a href="https://www.linkedin.com/company/startupgarageuz" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.600 4.800 6V21h-4v-5.200c0-1.300 0-2.900-1.800-2.900s-2.100 1.400-2.100 2.800V21h-4V9.500Z"/></svg></a><a href="https://www.youtube.com/@startupgarage_uz" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800ZM10 15V9l5.200 3L10 15Z"/></svg></a></div>
+      <a class="btn btn--primary" href="https://resident.startupgarage.uz" target="_blank" rel="noopener">Rezident bo‘lish →</a>
+    </div>
+  </header>
+
+
 
 <header class="hero">
   <div class="wrap hero-grid">
@@ -303,7 +327,7 @@ footer a:hover{color:var(--blue)}
       <h1>AI bilan kompaniya quring</h1>
       <p class="hero-lead">90 kunda mahsulot yasaysiz, mijoz topasiz va daromad qilasiz.</p>
       <p class="note"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Kod yozishni bilish shart emas</p>
-      <a class="btn" href="#ariza">Ariza topshirish<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="pbtn" href="#ariza">Ariza topshirish<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </div>
     <aside class="what" aria-label="SG Venture Builders nima">
       <h3>SG Venture Builders nima?</h3>
@@ -317,7 +341,7 @@ footer a:hover{color:var(--blue)}
 <section class="soft" id="yol">
   <div class="wrap">
     <div class="head reveal"><h2>Qanday bo‘ladi</h2><p class="lead">Arizadan o‘z kompaniyangizgacha 4 oy.</p></div>
-    <div class="jr"><div class="tg  reveal"><p class="lbl">Kirish</p><ol><li><i class="num">1</i><div><small>1–15 dek</small><b>Ariza</b><span>Botda anketa to‘ldirasiz</span></div></li><li><i class="num">2</i><div><small>16–25 dek</small><b>Saralash</b><span>AI topshiriq va qisqa suhbat</span></div></li><li><i class="num">3</i><div><small>27–28 dek</small><b>Bootcamp</b><span>Jamoa tuziladi, g‘oya tanlanadi</span></div></li></ol></div><div class="tg tg-blue reveal"><p class="lbl">90 kunlik dastur</p><ol><li><i class="num">4</i><div><small>5 yan – 3 fev</small><b>Build</b><span>AI bilan MVP yasaysiz</span></div></li><li><i class="num">5</i><div><small>4 fev – 5 mar</small><b>Distribute</b><span>Birinchi foydalanuvchilar</span></div></li><li><i class="num">6</i><div><small>6 mar – 4 apr</small><b>Earn</b><span>Birinchi tushum</span></div></li></ol></div><div class="tg tg-ink tg-fin reveal"><p class="lbl">Natija · aprel</p><span class="ic ic-solid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><b>Daromadli kompaniyaga ega bo‘lasiz</b><span>MChJ yoki YaTT ochiladi. Natijalar kunida mijoz va tushumingizni ko‘rsatasiz</span></div></div>
+    <div class="jr"><div class="tg reveal"><p class="lbl">Kirish</p><ol><li><i class="num">1</i><div><small>1–15 dek</small><b>Ariza</b><span>Botda anketa to‘ldirasiz</span></div></li><li><i class="num">2</i><div><small>16–25 dek</small><b>Saralash</b><span>AI topshiriq va qisqa suhbat</span></div></li><li><i class="num">3</i><div><small>27–28 dek</small><b>Bootcamp</b><span>Jamoa tuziladi, g‘oya tanlanadi</span></div></li></ol></div><div class="tg tg-blue reveal"><p class="lbl">90 kunlik dastur</p><ol><li><i class="num">4</i><div><small>5 yan – 3 fev</small><b>Build</b><span>AI bilan MVP yasaysiz</span></div></li><li><i class="num">5</i><div><small>4 fev – 5 mar</small><b>Distribute</b><span>Birinchi foydalanuvchilar</span></div></li><li><i class="num">6</i><div><small>6 mar – 4 apr</small><b>Earn</b><span>Birinchi tushum</span></div></li></ol></div><div class="tg tg-ink tg-fin reveal"><p class="lbl">Natija · aprel</p><span class="ic ic-solid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><b>Daromadli kompaniyaga ega bo‘lasiz</b><span>MChJ yoki YaTT ochiladi. Natijalar kunida mijoz va tushumingizni ko‘rsatasiz</span></div></div>
   </div>
 </section>
 
@@ -370,7 +394,7 @@ footer a:hover{color:var(--blue)}
     <div class="reveal">
       <h2>Qabul 15 dekabrgacha</h2>
       <p class="lead">Bir o‘zingiz bo‘lsangiz ham topshiring. Sizga mos jamoadoshlarni o‘zimiz topib beramiz.</p>
-      <a class="btn js-bot" href="#" target="_blank" rel="noopener">Ariza topshirish<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="pbtn js-bot" href="#" target="_blank" rel="noopener">Ariza topshirish<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </div>
     <ol class="steps reveal"><li><i class="num">1</i><div><small>16 dekabr</small><b>Anketa ko‘rib chiqiladi</b></div></li><li><i class="num">2</i><div><small>16–20 dekabr</small><b>AI bilan landing yoki bot yasaysiz</b></div></li><li><i class="num">3</i><div><small>21–24 dekabr</small><b>Koordinator va mentor bilan suhbat</b></div></li><li><i class="num">4</i><div><small>25 dekabr</small><b>Natijalar e’lon qilinadi</b></div></li></ol>
   </div>
@@ -414,6 +438,23 @@ mb.addEventListener("click", () => {
   if (!o) g.scrollIntoView({ block: "start", behavior: "smooth" });
 });
 }
+</script>
+<script>
+(function () {
+  var nav = document.getElementById('nav'), burger = document.getElementById('burger');
+  burger.addEventListener('click', function () {
+    var open = !nav.classList.contains('is-open');
+    nav.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('#mobileMenu a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); }); });
+  document.querySelectorAll('.nav__dd').forEach(function (dd) {
+    var b = dd.querySelector('.nav__dd-btn');
+    function close() { dd.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); }
+    b.addEventListener('click', function () { var o = !dd.classList.contains('is-open'); dd.classList.toggle('is-open', o); b.setAttribute('aria-expanded', String(o)); });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  });
+})();
 </script>
 </body>
 </html>

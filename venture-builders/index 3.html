@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://startupgarage.uz/uz/venture-builders/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Startup Garage">
+<meta property="og:title" content="SG Venture Builders · AI bilan kompaniya quring">
+<meta property="og:description" content="Startup Garage’ning yangi dasturi: AI yordamida g‘oyadan boshlab o‘z kompaniyangizni quring. Qabul 15 dekabrgacha.">
+<meta property="og:url" content="https://startupgarage.uz/uz/venture-builders/">
+<meta property="og:image" content="https://startupgarage.uz/assets/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SG Venture Builders · AI bilan kompaniya quring</title>
+<meta name="description" content="Startup Garage’ning yangi dasturi: AI yordamida g‘oyadan boshlab o‘z kompaniyangizni quring. Qabul 15 dekabrgacha.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE  Startup Garage: aniq, energik, ishonchli
+TYPE   Bricolage Grotesque. 5 o'lcham: 80 display, 44 h2, 20 h3, 16 matn, 14 izoh (+13 label)
+COLOUR oq, #F6F7FB fon, #0B0C16 qora, #5458FF ko'k (yagona aksent)
+SHAPE  radius 24 (karta), 16 (ichki element), 999 (tugma). Ikonka doirasi 48, raqam 32
+SPACE  bo'lim 104, sarlavha -> kontent 44, grid gap 16
+*/
+:root{
+  color-scheme:light;
+  --blue:#5458FF;--blue-600:#4347F0;--blue-50:#F0F1FF;--blue-100:#E3E5FF;--blue-300:#A9ABFF;
+  --ink:#0B0C16;--ink-2:#2A2C3A;--ink-card:#16182A;--muted:#6A6E82;--line:#E7E8F0;
+  --bg:#fff;--soft:#F6F7FB;
+  --r-lg:24px;--r-md:16px;
+  --gap:16px;--pad:28px;
+  --sec:clamp(64px,8vw,104px);
+  --maxw:1180px;--gutter:clamp(16px,4vw,48px);
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --t:.35s var(--ease);
+  --shadow:0 18px 40px -24px rgba(11,12,22,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:"Bricolage Grotesque",system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+ol,ul{list-style:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+section{padding:var(--sec) 0}
+.soft{background:var(--soft)}
+.ink{background:var(--ink);color:#fff}
+
+/* tipografiya: 5 o'lcham */
+h1{font-size:clamp(46px,6.6vw,80px);line-height:1.02;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,3.8vw,44px);line-height:1.1;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:600}
+.lead{font-size:18px;line-height:1.5;color:var(--ink-2);max-width:620px;margin-top:14px}
+.ink .lead{color:#C9CBDA}
+.lbl{font-size:13px;font-weight:600;line-height:1.3;color:var(--muted)}
+.lbl-blue{color:var(--blue)}
+small{font-size:14px;line-height:1.45}
+.head{margin-bottom:44px}
+
+/* tugma */
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;font-size:16px;transition:background var(--t),transform var(--t),box-shadow var(--t)}
+.btn svg{width:18px;height:18px;transition:transform var(--t)}
+.btn:hover{background:var(--blue-600);box-shadow:0 10px 24px -12px rgba(84,88,255,.7)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:scale(.98)}
+.btn-sm{height:42px;padding:0 20px;font-size:15px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+
+/* ikonka va raqam: yagona o'lcham */
+.ic{width:48px;height:48px;border-radius:50%;background:var(--blue-50);color:var(--blue);display:grid;place-items:center;flex:none;transition:background var(--t),color var(--t)}
+.ic svg{width:24px;height:24px}
+.ic-solid{background:var(--blue);color:#fff}
+.num{font-style:normal;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:14px;font-weight:600;background:#fff;color:var(--blue);box-shadow:0 0 0 1.5px var(--blue-100)}
+
+/* karta: bitta uslub */
+.card{background:var(--soft);border-radius:var(--r-lg);padding:var(--pad);display:flex;flex-direction:column;gap:6px;transition:transform var(--t),box-shadow var(--t),background var(--t)}
+.card .ic{margin-bottom:14px}
+.card p:not(.lbl){font-size:15px;color:var(--ink-2)}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card-white{background:#fff}
+.card-white:hover .ic{background:var(--blue);color:#fff}
+.card-dark{background:var(--ink-card)}
+.card-dark .ic{background:#23254A;color:var(--blue-300)}
+.card-dark p:not(.lbl){color:#C9CBDA}
+.card-dark .lbl{color:#A9ABBF}
+.card-dark:hover{box-shadow:0 18px 40px -20px rgba(84,88,255,.45)}
+.grid3,.grid4{display:grid;gap:var(--gap)}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;line-height:1;letter-spacing:.02em}
+.logo svg{width:30px;height:29px}
+.nav-links{display:flex;gap:28px;font-size:15px;color:var(--ink-2)}
+.nav-links a{transition:color var(--t)}
+.nav-links a:hover{color:var(--blue)}
+
+/* hero */
+.hero{padding:clamp(48px,7vw,96px) 0 var(--sec)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{margin:14px 0 22px}
+.hero-lead{font-size:clamp(20px,2vw,24px);line-height:1.4;font-weight:500;max-width:520px}
+.note{display:flex;align-items:center;gap:10px;margin:16px 0 32px;color:var(--ink-2)}
+.note span{width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.note svg{width:13px;height:13px}
+.what{background:var(--soft);border-radius:var(--r-lg);padding:var(--pad)}
+.what-d{font-size:15px;color:var(--ink-2);margin:8px 0 20px}
+.eq{margin-top:10px}
+.er{display:flex;align-items:center;gap:14px;background:#fff;border-radius:var(--r-md);padding:14px 16px}
+.er b{display:block;font-size:17px;font-weight:600;line-height:1.25}
+.er small{color:var(--muted)}
+.op{width:28px;height:28px;margin:-7px auto;position:relative;z-index:1;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px;line-height:1}
+.op-eq{background:var(--blue)}
+.er-res{background:var(--blue);color:#fff}
+.er-res .ic{background:rgba(255,255,255,.18);color:#fff}
+.er-res small{color:var(--blue-100)}
+
+/* qanday bo'ladi */
+.jr{display:grid;grid-template-columns:3fr 3fr 1.6fr;gap:var(--gap)}
+.tg{background:#fff;border-radius:var(--r-lg);padding:var(--pad);display:flex;flex-direction:column}
+.tg .lbl{margin-bottom:20px}
+.tg ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);position:relative}
+.tg ol:before{content:"";position:absolute;left:16px;right:calc(33.3% - 8px);top:15px;height:2px;background:var(--line)}
+.tg li{position:relative;display:flex;flex-direction:column;gap:14px}
+.tg li small{display:block;font-size:13px;font-weight:600;color:var(--blue)}
+.tg li b{display:block;font-size:20px;font-weight:600;line-height:1.25;margin:2px 0}
+.tg li span{font-size:14px;color:var(--ink-2)}
+.tg-blue{background:var(--blue);color:#fff}
+.tg-blue .lbl,.tg-blue li small{color:var(--blue-100)}
+.tg-blue li span{color:#E3E5FF}
+.tg-blue ol:before{background:rgba(255,255,255,.25)}
+.tg-blue .num{box-shadow:none}
+.tg-ink{background:var(--ink);color:#fff}
+.tg-ink .lbl{color:#A9ABBF}
+.tg-fin .ic{margin-bottom:16px}
+.tg-fin b{font-size:20px;line-height:1.25;margin-bottom:6px}
+.tg-fin span{font-size:14px;color:#C9CBDA}
+
+/* hafta */
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.day{display:flex;flex-direction:column}
+.dn{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 8px 4px}
+.slot{flex:1;min-height:156px;border-radius:var(--r-md);padding:20px;display:flex;flex-direction:column;gap:4px;background:var(--soft);transition:transform var(--t)}
+.slot b{font-size:20px;font-weight:600;line-height:1.25}
+.slot small{font-weight:600;color:var(--blue)}
+.slot p{font-size:14px;color:var(--ink-2);margin-top:auto;padding-top:12px}
+.ev .slot{background:var(--blue-50)}
+.free .slot{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.free .slot b,.free .slot p{color:var(--muted)}
+.hot .slot{background:var(--blue);color:#fff}
+.hot .slot p{color:var(--blue-100)}
+.day:hover .slot{transform:translateY(-3px)}
+.map{margin-top:var(--gap);background:var(--soft);border-radius:var(--r-lg);padding:var(--pad)}
+.map-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.map-head b{font-size:20px;font-weight:600}
+.map-head span{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.map-head i{width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.weeks{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px}
+.wk{position:relative;height:44px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:600}
+.wk.b{background:var(--blue-100);color:var(--blue-600)}
+.wk.d{background:var(--blue-300);color:#fff}
+.wk.e{background:var(--blue);color:#fff}
+.wk i{position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.wk.d i,.wk.e i{background:#fff}
+.phases{display:grid;grid-template-columns:4fr 4fr 5fr;gap:4px;margin-top:12px}
+.phases b{display:block;font-size:14px;font-weight:600;color:var(--blue)}
+.phases span{font-size:13px;color:var(--muted)}
+
+/* SG beradi */
+.you{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:12px;align-items:center;margin-top:var(--gap);padding:20px;border-radius:var(--r-lg);background:var(--blue)}
+.you-h{font-size:28px;font-weight:600;padding:0 20px 0 8px;border-right:1.5px solid rgba(255,255,255,.25)}
+.you-i{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:var(--r-md);padding:14px 16px}
+.you-i b{display:block;font-size:16px;font-weight:600;line-height:1.25}
+.you-i small{color:var(--muted)}
+
+/* kim kerak */
+.nope{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:var(--gap);padding:20px var(--pad);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1.5px var(--line)}
+.nope b{font-size:16px;font-weight:600}
+.nope ul{display:flex;flex-wrap:wrap;gap:8px}
+.nope li{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:999px;background:#fff;color:var(--muted);text-decoration:line-through;text-decoration-color:#B8BACB;font-size:15px}
+.nope svg{width:16px;height:16px;color:#B8BACB}
+
+/* sohalar */
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:28px;position:relative}
+.route:before{content:"";position:absolute;left:10%;right:10%;top:15px;height:2px;background:linear-gradient(90deg,var(--blue-100),var(--blue))}
+.route li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;font-weight:600;text-align:center}
+.route li:last-child .num{background:var(--blue);color:#fff}
+.inds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.inds li{background:var(--soft);border-radius:var(--r-md);padding:18px;display:flex;flex-direction:column;gap:2px;transition:background var(--t),transform var(--t)}
+.inds li:hover{background:var(--blue-50);transform:translateY(-3px)}
+.inds svg{width:26px;height:26px;color:var(--blue);margin-bottom:12px}
+.inds b{font-size:16px;font-weight:600}
+.inds span{font-size:14px;color:var(--muted)}
+.more{display:none}
+
+/* ariza */
+.apply{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.apply .btn{margin-top:32px}
+.steps{display:grid;gap:10px}
+.steps li{display:flex;align-items:center;gap:16px;background:var(--ink-card);border-radius:var(--r-md);padding:16px 18px}
+.steps .num{background:#23254A;color:#fff;box-shadow:none}
+.steps small{display:block;font-size:13px;font-weight:600;color:var(--blue-300)}
+.steps b{font-size:16px;font-weight:600}
+
+/* faq */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font-size:18px;font-weight:600;position:relative;transition:color var(--t)}
+summary:hover{color:var(--blue)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:6px;top:17px;font-size:26px;font-weight:400;color:var(--blue);transition:transform var(--t)}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--ink-2);max-width:680px}
+
+footer{padding:32px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a:hover{color:var(--blue)}
+
+/* silliq paydo bo'lish */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* planshet */
+@media(max-width:1000px){
+  .nav-links{display:none}
+  .hero-grid,.apply{grid-template-columns:1fr}
+  .jr{grid-template-columns:1fr}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .you{grid-template-columns:1fr}
+  .you-h{border:0;padding:0 4px 4px}
+  .inds{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* telefon */
+@media(max-width:640px){
+  :root{--pad:20px;--gap:12px}
+  .head{margin-bottom:32px}
+  .lead{font-size:17px}
+  .btn{width:100%;justify-content:center}
+  .btn-sm{width:auto;height:38px;padding:0 16px;font-size:14px}
+  .grid3{grid-template-columns:1fr}
+  .grid4{gap:10px}
+  .grid4 .card{padding:18px}
+  .grid4 .card .ic{width:40px;height:40px;margin-bottom:10px}
+  .grid4 .card .ic svg{width:20px;height:20px}
+  .grid4 h3{font-size:17px}
+  .grid4 .card p:not(.lbl){font-size:14px}
+  .tg ol{grid-template-columns:1fr;gap:18px}
+  .tg ol:before{left:15px;right:auto;top:16px;bottom:16px;width:2px;height:auto}
+  .tg li{flex-direction:row;align-items:flex-start}
+  .cal{grid-template-columns:1fr;gap:8px}
+  .day{display:grid;grid-template-columns:40px 1fr;align-items:center}
+  .dn{margin:0}
+  .slot{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:14px 16px}
+  .slot b{font-size:18px}
+  .slot p{margin:0;padding:0;flex-basis:100%}
+  .weeks{gap:3px}
+  .wk{height:36px;font-size:11px;border-radius:8px}
+  .wk i{top:4px;right:auto;left:50%;margin-left:-3px;width:5px;height:5px}
+  .phases{grid-template-columns:1fr;gap:6px}
+  .map-head{flex-direction:column;align-items:flex-start;gap:4px}
+  .route li{font-size:11px;gap:6px}
+  .route .num{width:28px;height:28px;font-size:12px}
+  .route:before{top:13px}
+  .inds{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .inds li{display:grid;grid-template-columns:22px 1fr;grid-template-rows:auto 1fr;column-gap:10px;align-content:center;min-height:64px;padding:12px}
+  .inds svg{width:22px;height:22px;margin:0;grid-row:span 2;align-self:center}
+  .inds b{font-size:14px;line-height:1.2}
+  .inds span{font-size:12px;line-height:1.3}
+  .inds:not(.open) li:nth-child(n+9){display:none}
+  .more{display:flex;align-items:center;justify-content:center;width:100%;height:48px;margin-top:10px;border:1.5px solid var(--blue-100);background:#fff;color:var(--blue);border-radius:999px;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+  .er{padding:12px}.er b{font-size:16px}
+  summary{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Asosiy">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Startup Garage"><svg viewBox="0 0 30 29" aria-hidden="true"><path fill="#5458FF" d="M29.87 20.05v8.66H0v-8.88l4.62 1v3.8h20.62v-1.4l-11.54-2.5-2.7-.6-9.25-2-1.75-.38v-4.2l2.87.63 8.13 1.77 3.52.76 15.35 3.34Z"/><path fill="#5458FF" d="M29.87 6.6V0H0v11.44l29.87 6.5V8.68l-4.4-.96-3.74-.81v3.78l3.2.7.31.06v1.29L4.62 8.26V4.07h20.62v1.52l4.63 1.01Z"/></svg><span>STARTUP<br>GARAGE</span></a>
+    <div class="nav-links">
+      <a href="#yol">Qanday bo‘ladi</a>
+      <a href="#ritm">Hafta</a>
+      <a href="#beradi">Imkoniyatlar</a>
+      <a href="#kim">Kim kerak</a>
+      <a href="#savollar">Savollar</a>
+    </div>
+    <a href="#ariza" class="btn btn-sm">Ariza topshirish</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <p class="lbl lbl-blue">SG Venture Builders</p>
+      <h1>AI bilan kompaniya quring</h1>
+      <p class="hero-lead">90 kunda mahsulot yasaysiz, mijoz topasiz va daromad qilasiz.</p>
+      <p class="note"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Kod yozishni bilish shart emas</p>
+      <a class="btn" href="#ariza">Ariza topshirish<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <aside class="what" aria-label="SG Venture Builders nima">
+      <h3>SG Venture Builders nima?</h3>
+      <p class="what-d">Startup Garage’ning yangi dasturi. Tayyor startap shart emas: g‘oyani ham biz beramiz va siz bilan birga noldan kompaniya quramiz.</p>
+      <p class="lbl lbl-blue">Formula oddiy</p>
+      <div class="eq"><div class="er"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg></span><div><b>Siz</b><small>O‘rganish va qurishga tayyor bo‘lsangiz yetarli</small></div></div><div class="op">+</div><div class="er"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><div><b>AI vositalar</b><small>Ular yordamida mahsulotni tez yasaysiz</small></div></div><div class="op">+</div><div class="er"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/></svg></span><div><b>Startup Garage</b><small>G‘oya, mentor, ish joyi va investorlar beradi</small></div></div><div class="op op-eq">=</div><div class="er er-res"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15l-3-3c1-4 4-8 10-9-1 6-5 9-9 10z"/><path d="M9 12l-4 1-2 3 4 1M12 15l-1 4-3 2-1-4M15 7.5h.01"/></svg></span><div><b>O‘z biznesingiz</b><small>Mijozlari bor, daromad keltiradigan startap</small></div></div></div>
+    </aside>
+  </div>
+</header>
+
+<section class="soft" id="yol">
+  <div class="wrap">
+    <div class="head reveal"><h2>Qanday bo‘ladi</h2><p class="lead">Arizadan o‘z kompaniyangizgacha 4 oy.</p></div>
+    <div class="jr"><div class="tg  reveal"><p class="lbl">Kirish</p><ol><li><i class="num">1</i><div><small>1–15 dek</small><b>Ariza</b><span>Botda anketa to‘ldirasiz</span></div></li><li><i class="num">2</i><div><small>16–25 dek</small><b>Saralash</b><span>AI topshiriq va qisqa suhbat</span></div></li><li><i class="num">3</i><div><small>27–28 dek</small><b>Bootcamp</b><span>Jamoa tuziladi, g‘oya tanlanadi</span></div></li></ol></div><div class="tg tg-blue reveal"><p class="lbl">90 kunlik dastur</p><ol><li><i class="num">4</i><div><small>5 yan – 3 fev</small><b>Build</b><span>AI bilan MVP yasaysiz</span></div></li><li><i class="num">5</i><div><small>4 fev – 5 mar</small><b>Distribute</b><span>Birinchi foydalanuvchilar</span></div></li><li><i class="num">6</i><div><small>6 mar – 4 apr</small><b>Earn</b><span>Birinchi tushum</span></div></li></ol></div><div class="tg tg-ink tg-fin reveal"><p class="lbl">Natija · aprel</p><span class="ic ic-solid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><b>Daromadli kompaniyaga ega bo‘lasiz</b><span>MChJ yoki YaTT ochiladi. Natijalar kunida mijoz va tushumingizni ko‘rsatasiz</span></div></div>
+  </div>
+</section>
+
+<section id="ritm">
+  <div class="wrap">
+    <div class="head reveal"><h2>Haftangiz qanday o‘tadi</h2><p class="lead">Haftada 3 ta majburiy uchrashuv, qolgan vaqt mahsulot qurish va sotishga ketadi. Har 30 kunda natijalar tekshiriladi.</p></div>
+    <div class="cal reveal"><div class="day ev"><span class="dn">Du</span><div class="slot"><b>Start</b><small>30 daq · onlayn</small><p>Hafta uchun maqsad belgilanadi</p></div></div><div class="day free"><span class="dn">Se</span><div class="slot"><b>Qurish</b><p>Mahsulot ustida ishlaysiz</p></div></div><div class="day ev"><span class="dn">Cho</span><div class="slot"><b>Mentor 1:1</b><small>Jamoangiz bilan</small><p>Mentor bilan muammolarni hal qilasiz</p></div></div><div class="day free"><span class="dn">Pa</span><div class="slot"><b>Sotish</b><p>Mijoz topasiz va sotasiz</p></div></div><div class="day hot"><span class="dn">Ju</span><div class="slot"><b>Demo</b><p>Haftalik natijani ko‘rsatasiz: mijozlar va tushum</p></div></div></div>
+    <div class="map reveal">
+      <div class="map-head"><b>13 hafta</b><span><i></i>master-klass har 2 haftada</span></div>
+      <div class="weeks"><div class="wk b">1</div><div class="wk b">2<i></i></div><div class="wk b">3</div><div class="wk b">4<i></i></div><div class="wk d">5</div><div class="wk d">6<i></i></div><div class="wk d">7</div><div class="wk d">8<i></i></div><div class="wk e">9</div><div class="wk e">10<i></i></div><div class="wk e">11</div><div class="wk e">12<i></i></div><div class="wk e">13</div></div>
+      <div class="phases"><div><b>Build</b><span>3 fevral · MVP + 3 mijoz</span></div><div><b>Distribute</b><span>5 mart · 50+ foydalanuvchi yoki 1-to‘lov</span></div><div><b>Earn</b><span>4 aprel · tushum</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ink" id="beradi">
+  <div class="wrap">
+    <div class="head reveal"><h2>Startup Garage sizga nima beradi</h2><p class="lead">Siz qurasiz va sotasiz. Qolgani bizdan.</p></div>
+    <div class="grid4"><div class="card card-dark reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1.5v3M15 1.5v3M9 19.5v3M15 19.5v3M1.5 9h3M1.5 15h3M19.5 9h3M19.5 15h3"/><path d="M9.5 14.5l1.2-5h2.6l1.2 5M10.2 12.5h3.6"/></svg></span><p class="lbl">AI vositalar</p><h3>SG akkauntlari</h3><p>Mahsulot, video va kontent yasash uchun SG nomidan ochilgan akkauntlar</p></div><div class="card card-dark reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.6-3.4 2.8-5.5 5.5-5.5s4.9 2.1 5.5 5.5M14 15.2c.9-.5 1.9-.7 3-.7 2.4 0 4.2 1.8 4.6 5"/></svg></span><p class="lbl">Mentor</p><h3>Har hafta 1:1</h3><p>Chorshanba sessiyasi. Hududingizda mentor, Toshkentdan 3–5 ekspert</p></div><div class="card card-dark reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 12l3-3 2.5 2.5L17 7"/></svg></span><p class="lbl">Master-klass</p><h3>Har 2 haftada</h3><p>AI, sotuv, marketing, moliya, soliq va hujjatlar</p></div><div class="card card-dark reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M15 10h3a1 1 0 0 1 1 1v10"/><path d="M8.5 8h3M8.5 12h3M8.5 16h3"/></svg></span><p class="lbl">Ish joyi</p><h3>14 hududda</h3><p>Ofis va hududiy koordinator. Toshkentga ko‘chish shart emas</p></div><div class="card card-dark reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M9 8h7M9 12h5"/></svg></span><p class="lbl">Playbook</p><h3>12 hafta</h3><p>Har hafta uchun tayyor maqsad, topshiriq va demo shabloni</p></div><div class="card card-dark reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19v4"/><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M16.5 13.5h.01"/></svg></span><p class="lbl">Hudud fondi</p><h3>So‘rov bo‘yicha</h3><p>Mahsulot uchun zarur xarajatlar so‘rov orqali qoplanadi</p></div><div class="card card-dark reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><p class="lbl">Yurist</p><h3>MChJ yoki YaTT</h3><p>Kompaniya ochish, shartnoma, IP va vesting</p></div><div class="card card-dark reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/></svg></span><p class="lbl">Investorlar</p><h3>Fond va angellar</h3><p>O‘sgan jamoani SG tarmog‘iga taqdim etamiz, grantga ariza bilan yordam</p></div></div>
+    <div class="you reveal"><b class="you-h">Sizdan</b><div class="you-i"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>90 kun vaqt</b><small>Dasturga to‘liq qatnashish</small></div></div><div class="you-i"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M8 12l3-3 2 2 3-3"/></svg></span><div><b>Har juma demo</b><small>Mijoz va tushum raqamlari</small></div></div><div class="you-i"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><div><b>Natija uchun mas’uliyat</b><small>Qurish, sotish, o‘sish</small></div></div></div>
+  </div>
+</section>
+
+<section id="pul">
+  <div class="wrap">
+    <div class="head reveal"><h2>Qanday daromad qilasiz</h2><p class="lead">Startap daromad qilsa, jamoa ham daromad oladi. Aniq shartlar bootcampda yozma shartnoma bilan kelishiladi.</p></div>
+    <div class="grid3"><div class="card reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3>Startap daromadi</h3><p>Mahsulotingiz pul topsa, jamoa ham daromad oladi</p></div><div class="card reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><h3>Sotuvda yordam</h3><p>Hududiy sotuv tarmog‘i mahsulotingizni tezroq sotishga yordam beradi</p></div><div class="card reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/></svg></span><h3>Investitsiya imkoniyati</h3><p>O‘sgan jamoalarni fond va angellarga tanishtiramiz</p></div></div>
+  </div>
+</section>
+
+<section class="soft" id="kim">
+  <div class="wrap">
+    <div class="head reveal"><h2>Kimlarni qabul qilamiz</h2><p class="lead">Jamoada 3–4 kishi bo‘ladi, ko‘nikmalari bir-birini to‘ldiradi. O‘zingizga yaqin yo‘nalishni tanlang, keyin bir nechtasida o‘sishingiz mumkin.</p></div>
+    <div class="grid4"><div class="card card-white reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2v.2h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><p class="lbl lbl-blue">G‘oya va mahsulot</p><h3>Product Builder</h3><p>Muammoni topadi, yechimni o‘ylaydi</p></div><div class="card card-white reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><p class="lbl lbl-blue">AI va kod</p><h3>Technology Builder</h3><p>Ishlaydigan mahsulotni yasaydi</p></div><div class="card card-white reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><p class="lbl lbl-blue">Kontent va marketing</p><h3>Growth Builder</h3><p>AI video bilan auditoriya yig‘adi</p></div><div class="card card-white reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.5-.9-1.6-1.4-3-1.4-1.8 0-3 .9-3 2.1 0 2.9 6 1.5 6 4.3 0 1.2-1.2 2.1-3 2.1-1.5 0-2.6-.6-3.1-1.6M12 6v1.8M12 16.3V18"/></svg></span><p class="lbl lbl-blue">Sotuv va mijozlar</p><h3>Business Builder</h3><p>Mijoz topadi, pul modelini quradi</p></div></div>
+    <div class="nope reveal"><b>Shart emas</b><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>Dasturlash bilish</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>Tayyor startap</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>Tayyor jamoa</li></ul></div>
+  </div>
+</section>
+
+<section id="soha">
+  <div class="wrap">
+    <div class="head reveal"><h2>Qaysi sohada mahsulot qurasiz</h2><p class="lead">20 ta yo‘nalishdan birini tanlaysiz. Mahalliy muammodan boshlab, mahsulotni bosqichma-bosqich kattaroq bozorga olib chiqamiz.</p></div>
+    <ol class="route reveal"><li><i class="num">1</i>O‘zbekiston</li><li><i class="num">2</i>Markaziy Osiyo</li><li><i class="num">3</i>Turkiy dunyo</li><li><i class="num">4</i>Musulmon davlatlar</li><li><i class="num">5</i>Global</li></ol>
+    <ul class="inds reveal"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v5"/></svg><b>EdTech</b><span>Ta’lim va tillar</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M12 17.5s-3-1.8-3-3.7a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.9-3 3.7-3 3.7z"/></svg><b>FamilyTech</b><span>Oila va tarbiya</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5a8.5 8.5 0 1 0 6.5 14A7 7 0 0 1 14 3.5z"/><path d="M18 6.5l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z"/></svg><b>IslamicTech</b><span>Halol xizmatlar</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z"/></svg><b>AI Consumer</b><span>Kundalik AI ilovalar</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>CommerceTech</b><span>Savdo va kichik biznes</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3.5a5 5 0 0 0-4.6 6.9L3.5 17.3V20.5h3.2l6.9-6.9A5 5 0 0 0 20.5 9l-3 1-2.5-2.5 1-3z"/></svg><b>ServiceTech</b><span>Maishiy xizmatlar</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg><b>HRTech</b><span>Ish va freelance</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 14v3c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.6-2.4-2.9-5.5-3"/></svg><b>FinTech</b><span>Moliyaviy savodxonlik</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2A5 5 0 0 0 3.2 8.6C3.2 14 12 20 12 20s8.8-6 8.8-11.4z"/><path d="M4 12h4l2-3 3 6 2-3h5"/></svg><b>HealthTech</b><span>Sog‘lom turmush</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="15" height="14" rx="2.5"/><path d="M17.5 10l4-2.5v9l-4-2.5M8.5 9.5v5l4-2.5z"/></svg><b>MediaTech</b><span>AI video va animatsiya</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><b>TravelTech</b><span>Turizm va meros</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 7 8.5 4 3.5 4c0 5 3.5 8 8.5 8zM12 14.5c0-4 3-7 8.5-7 0 5-3.5 7-8.5 7z"/></svg><b>AgriTech</b><span>Fermerlar</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l9-6 9 6v11"/><path d="M9.5 21v-6h5v6M2 21h20"/></svg><b>PropTech</b><span>Uy-joy va ijara</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg><b>LegalTech</b><span>Huquqiy hujjatlar</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>ProductivityTech</b><span>Avtomatlashtirish</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><b>LogisticsTech</b><span>Yetkazib berish</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8.5 8.5c0-2 2-2 2-4.5M13.5 8.5c0-2 2-2 2-4.5"/></svg><b>FoodTech</b><span>Oziq-ovqat va restoran</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.5a2 2 0 1 1 2-2c0 1.2-2 1.5-2 3L3 15a1.5 1.5 0 0 0 1 2.6h16a1.5 1.5 0 0 0 1-2.6l-9-6.5"/></svg><b>FashionTech</b><span>Modest fashion</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg><b>ClimateTech</b><span>Suv va energiya</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M6.5 20c.5-3.5 2.8-5.5 5.5-5.5s5 2 5.5 5.5M1.5 18c.3-2 1.5-3.4 3.5-3.6M22.5 18c-.3-2-1.5-3.4-3.5-3.6"/></svg><b>CommunityTech</b><span>Hamjamiyatlar</span></li></ul>
+    <button class="more" type="button" aria-expanded="false" id="indMore">Barcha 20 ta sohani ko‘rish</button>
+  </div>
+</section>
+
+<section class="ink" id="ariza">
+  <div class="wrap apply">
+    <div class="reveal">
+      <h2>Qabul 15 dekabrgacha</h2>
+      <p class="lead">Bir o‘zingiz bo‘lsangiz ham topshiring. Sizga mos jamoadoshlarni o‘zimiz topib beramiz.</p>
+      <a class="btn js-bot" href="#" target="_blank" rel="noopener">Ariza topshirish<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <ol class="steps reveal"><li><i class="num">1</i><div><small>16 dekabr</small><b>Anketa ko‘rib chiqiladi</b></div></li><li><i class="num">2</i><div><small>16–20 dekabr</small><b>AI bilan landing yoki bot yasaysiz</b></div></li><li><i class="num">3</i><div><small>21–24 dekabr</small><b>Koordinator va mentor bilan suhbat</b></div></li><li><i class="num">4</i><div><small>25 dekabr</small><b>Natijalar e’lon qilinadi</b></div></li></ol>
+  </div>
+</section>
+
+<section id="savollar">
+  <div class="wrap">
+    <div class="head reveal"><h2>Ko‘p beriladigan savollar</h2></div>
+    <div class="faq"><details><summary>Dasturlashni bilmasam-chi?</summary><p>Shart emas. Mahsulotni AI vositalar bilan yasaysiz. Jamoaga sotuv, kontent va mahsulot odamlari ham kerak.</p></details><details><summary>Jamoam yo‘q</summary><p>Ko‘pchilik yolg‘iz topshiradi. 27–28 dekabrdagi bootcampda ko‘nikmalari bir-birini to‘ldiradigan 3–4 kishilik jamoalar tuziladi.</p></details><details><summary>Toshkentga kelishim kerakmi?</summary><p>Yo‘q. Har hududda ofis, koordinator va mentor bor. Dushanba starti va master-klasslar Toshkentdan onlayn o‘tadi.</p></details><details><summary>Startup Garage nima oladi?</summary><p>Startup Garage daromad va kompaniyadan kelishilgan ulush oladi. Barcha shartlar, IP va vesting bootcampda imzolanadigan yozma shartnomada belgilanadi.</p></details><details><summary>Investitsiya beriladimi?</summary><p>Dastur fondga bog‘lanmagan. Tez o‘sgan jamoani SG o‘z tarmog‘idagi fond va angellarga tanishtiradi, mos grantga ariza topshirishda yordam beradi. Kafolat yo‘q.</p></details><details><summary>Saralashdan o‘tmasam?</summary><p>Javobni baribir olasiz va keyingi oqim ochilganda birinchilardan bo‘lib xabar topasiz. Har hududda zaxira ro‘yxat ham tuziladi.</p></details></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Startup Garage · Made in Uzbekistan. Built for the World</span>
+    <a href="https://startupgarage.uz">startupgarage.uz</a>
+  </div>
+</footer>
+
+<script>
+{
+// Sozlash: Telegram bot havolasini shu yerga qo'ying
+const CONFIG = { botUrl: "https://t.me/" };
+document.querySelectorAll(".js-bot").forEach(a => a.href = CONFIG.botUrl);
+
+// Ko'rinishda silliq paydo bo'lish (ketma-ket)
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const sibs = [...e.target.parentElement.children].filter(x => x.classList.contains("reveal"));
+  e.target.style.transitionDelay = Math.min(sibs.indexOf(e.target), 6) * 70 + "ms";
+  e.target.classList.add("in"); io.unobserve(e.target);
+}), { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// Sohalar: mobilda ko'proq ko'rsatish
+const mb = document.getElementById("indMore"), g = document.querySelector(".inds");
+mb.addEventListener("click", () => {
+  const o = g.classList.toggle("open");
+  mb.setAttribute("aria-expanded", o);
+  mb.textContent = o ? "Yig‘ish" : "Barcha 20 ta sohani ko‘rish";
+  if (!o) g.scrollIntoView({ block: "start", behavior: "smooth" });
+});
+}
+</script>
+</body>
+</html>
