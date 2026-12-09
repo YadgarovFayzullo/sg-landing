@@ -8,7 +8,7 @@
 <style>body{padding-top:108px}@media(max-width:640px){body{padding-top:100px}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SQB Ventures multiplikatori · Startapingiz fond fokusiga mosmi?</title>
-<meta name="description" content="Startapingiz SQB Ventures fokusiga mosligini va investitsiyaga dastlabki tayyorgarligini 5 daqiqada tekshiring. Natija sabablari va keyingi qadamlar bilan. Javoblar brauzeringizda qoladi.">
+<meta name="description" content="Startapingiz SQB Ventures fokusiga mosligini va investitsiyaga dastlabki tayyorgarligini 5–7 daqiqada tekshiring. Natija sabablari va keyingi qadamlar bilan. Javoblar brauzeringizda qoladi.">
 <meta name="theme-color" content="#5458FF">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -160,7 +160,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <h1>Startapingiz SQB Ventures fokusiga mosmi?</h1>
     <p class="lead">Fond fokusiga moslikni va investitsiyaga dastlabki tayyorgarlikni alohida tekshiring. Natijada sabab, kuchli tomonlar va keyingi qadamlar ko‘rsatiladi.</p>
     <a class="pbtn pbtn--primary" href="#check" id="startBtn">Tekshirishni boshlash →</a>
-    <p class="note">Taxminan 5 daqiqa. Javoblar brauzeringizda qoladi va hech qayerga yuborilmaydi. Natija investitsiya kafolati emas.</p>
+    <p class="note">Taxminan 5–7 daqiqa. Javoblar brauzeringizda qoladi va hech qayerga yuborilmaydi. Natija investitsiya kafolati emas.</p>
   </div>
 </section>
 
@@ -239,12 +239,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 {
-const SCALE = [
-  ["3", "Ha, dalil yoki hujjat bilan tasdiqlay olaman"],
-  ["2", "Ha, lekin hujjatsiz"],
-  ["1", "Qisman yoki tekshirish kerak"],
-  ["0", "Hozircha ma’lumot yo‘q"],
-];
 const EXCLUDED = ["edtech", "med", "hr", "legal", "prop"];
 const EXCL_NAME = { edtech: "EdTech", med: "MedTech va HealthTech", hr: "HRTech", legal: "LegalTech", prop: "PropTech" };
 
@@ -271,34 +265,443 @@ const FIT = [
 // ---- B. readiness blocks ----
 const BLOCKS = [
   { id: "team", name: "Jamoa", qs: [
-    "Asoschilar mahsulot, texnologiya va sotuvni birga yopa oladi: kerakli kompetensiyalar jamoada bor.",
-    "Asoschilar loyiha ustida to‘liq vaqt ishlaydi."] },
+    {
+      "t": "Asoschilar loyiha ustida qancha vaqt ishlaydi?",
+      "h": "Investorlar jamoaning loyihaga qanchalik bag‘ishlanganiga qaraydi.",
+      "o": [
+        [
+          "3",
+          "Hamma asoschilar to‘liq vaqt ishlaydi"
+        ],
+        [
+          "2",
+          "Bir qismi to‘liq vaqt, qolganlari qisman"
+        ],
+        [
+          "1",
+          "Hamma asoschilar boshqa ish bilan birga, qisman vaqt"
+        ],
+        [
+          "0",
+          "Bu haqda hali kelishmaganmiz"
+        ]
+      ]
+    },
+    {
+      "t": "Jamoada mahsulot, texnologiya va sotuv uchun kim javob beradi?",
+      "h": "Kuchli jamoada uchala yo‘nalishning egasi bo‘ladi.",
+      "o": [
+        [
+          "3",
+          "Uchala yo‘nalishning har biriga alohida odam bor"
+        ],
+        [
+          "2",
+          "Ikkitasi yopilgan, bittasi yetishmaydi"
+        ],
+        [
+          "1",
+          "Hammasini bitta odam qilyapti"
+        ],
+        [
+          "0",
+          "Rollar hali taqsimlanmagan"
+        ]
+      ]
+    }
+  ] },
   { id: "problem", name: "Muammo va mijoz uchun qiymat", qs: [
-    "Aniq mijoz va uning muammosi belgilangan; mijoz bu muammoni hozir qanday hal qilishini bilasiz.",
-    "Ehtiyoj mijoz intervyulari, pilotlar yoki pullik foydalanish orqali tekshirilgan."] },
+    {
+      "t": "Potensial mijozlar bilan suhbatlashganmisiz?",
+      "h": "Muammo haqiqatan mavjudligini mijozning o‘zi aytishi kerak.",
+      "o": [
+        [
+          "3",
+          "Ha, ko‘p suhbat o‘tkazganman va xulosalarni yozib borganman"
+        ],
+        [
+          "2",
+          "Ha, lekin xulosalarni yozib bormaganman"
+        ],
+        [
+          "1",
+          "Faqat tanish-bilishlar bilan gaplashganman"
+        ],
+        [
+          "0",
+          "Hali mijozlar bilan gaplashmaganman"
+        ]
+      ]
+    },
+    {
+      "t": "Mijoz bu muammoni hozir qanday hal qilyapti?",
+      "h": "Mavjud yechim va uning kamchiligini bilish sizning ustunligingizni ko‘rsatadi.",
+      "o": [
+        [
+          "3",
+          "Aniq bilaman: usul, xarajat va kamchiliklari yozilgan"
+        ],
+        [
+          "2",
+          "Taxminan bilaman"
+        ],
+        [
+          "1",
+          "Mijoz hal qilmayapti deb o‘ylayman, lekin tekshirmaganman"
+        ],
+        [
+          "0",
+          "Hali o‘rganmaganman"
+        ]
+      ]
+    },
+    {
+      "t": "Mijozlar mahsulotingiz uchun to‘lagan yoki sinab ko‘rishga rozi bo‘lganmi?",
+      "h": "Pullik foydalanish talabning eng kuchli isboti.",
+      "o": [
+        [
+          "3",
+          "Ha, pullik shartnomalar yoki to‘lovlar bor"
+        ],
+        [
+          "2",
+          "Pilot (sinov) loyihalar bor, lekin hali pullik emas"
+        ],
+        [
+          "1",
+          "Mijozlar og‘zaki rozi, lekin hali boshlanmagan"
+        ],
+        [
+          "0",
+          "Hali bunday narsa yo‘q"
+        ]
+      ]
+    }
+  ] },
   { id: "product", name: "Mahsulot va texnologiya", qs: [
-    "Mahsulotning asosiy funksiyalari ishlaydi va demo ko‘rsata olasiz.",
-    "Keyingi 12 oy uchun mahsulot rivojlanish rejasi yozilgan."] },
+    {
+      "t": "Mahsulotingiz hozir qanday holatda?",
+      "h": "Fond ishlayotgan mahsulotni ko‘rishni xohlaydi.",
+      "o": [
+        [
+          "3",
+          "Ishlayapti va mijozlar foydalanmoqda"
+        ],
+        [
+          "2",
+          "Demo ko‘rsata olaman, lekin mijozlar hali foydalanmayapti"
+        ],
+        [
+          "1",
+          "Prototip yoki dizayn bor, yoki hozircha faqat g‘oya"
+        ],
+        [
+          "0",
+          "Mahsulot ustida ish hali boshlanmagan"
+        ]
+      ]
+    }
+  ] },
   { id: "market", name: "Bozor va raqobat", qs: [
-    "Maqsadli segment va bozor hajmi (TAM/SAM/SOM) asosli taxminlar bilan hisoblangan.",
-    "Asosiy raqobatchilar ma’lum va mijoz nega aynan sizni tanlashi aniq."] },
+    {
+      "t": "Bozor hajmini qanday baholagansiz?",
+      "h": "TAM/SAM/SOM: bozorning umumiy, sizga ochiq va real egallanadigan qismi.",
+      "o": [
+        [
+          "3",
+          "Hisoblaganman: segment, mijozlar soni va o‘rtacha chek asosida"
+        ],
+        [
+          "2",
+          "Tashqi hisobotdan olganman, o‘z hisobim yo‘q"
+        ],
+        [
+          "1",
+          "Taxminiy raqam aytaman"
+        ],
+        [
+          "0",
+          "Hali baholamaganman"
+        ]
+      ]
+    },
+    {
+      "t": "Raqobatchilaringizni bilasizmi?",
+      "h": "Mijoz nega aynan sizni tanlashini tushuntirish kerak.",
+      "o": [
+        [
+          "3",
+          "Ro‘yxat bor: kimligi, narxi va sizdan farqi yozilgan"
+        ],
+        [
+          "2",
+          "Asosiylarini bilaman, yozib qo‘ymaganman"
+        ],
+        [
+          "1",
+          "Raqobatchi yo‘q deb o‘ylayman"
+        ],
+        [
+          "0",
+          "Hali o‘rganmaganman"
+        ]
+      ]
+    }
+  ] },
   { id: "traction", name: "Traction va o‘sish", qs: [
-    "Oxirgi 3–6 oy uchun tushum va to‘lovchi mijozlar dinamikasi bo‘yicha ma’lumotingiz bor.",
-    "Retention yoki churn ko‘rsatkichlari va mijoz jalb qilish kanallari ma’lum."] },
+    {
+      "t": "Oxirgi 3–6 oyda tushumingiz qanday o‘zgargan?",
+      "h": "Investorlar o‘sish dinamikasini ko‘radi, bir martalik raqamni emas.",
+      "o": [
+        [
+          "3",
+          "Tushum bor, oylar bo‘yicha jadval yuritaman"
+        ],
+        [
+          "2",
+          "Tushum bor, lekin oylar bo‘yicha jadval yo‘q"
+        ],
+        [
+          "1",
+          "Tushum yo‘q, lekin foydalanuvchilar yoki pilotlar bor"
+        ],
+        [
+          "0",
+          "Hali tushum ham, hisob-kitob ham yo‘q"
+        ]
+      ]
+    },
+    {
+      "t": "Mijozlar qaytib foydalanadimi yoki shartnomani uzaytiradimi?",
+      "h": "Mijozlarni saqlab qolish (retention) o‘sishning sifatini ko‘rsatadi.",
+      "o": [
+        [
+          "3",
+          "Retention yoki churn ni hisoblayman, guruhlar bo‘yicha"
+        ],
+        [
+          "2",
+          "Taxminan bilaman, hisoblamaganman"
+        ],
+        [
+          "1",
+          "Ko‘p mijoz ketayapti yoki qaytmayapti"
+        ],
+        [
+          "0",
+          "Hali o‘lchay olmaymiz"
+        ]
+      ]
+    }
+  ] },
   { id: "economics", name: "Biznes modeli va unit economics", qs: [
-    "Narxlash modeli aniq; takrorlanuvchi va bir martalik daromad ajratilgan.",
-    "Yalpi marja va xizmat xarajatlari hisoblangan (agar bo‘lsa, CAC va LTV ham)."] },
+    {
+      "t": "Mahsulot qanday pul ishlaydi?",
+      "h": "Takrorlanuvchi daromad (obuna) bir martalik daromaddan qimmatroq.",
+      "o": [
+        [
+          "3",
+          "Narx aniq; takrorlanuvchi va bir martalik daromad alohida hisoblanadi"
+        ],
+        [
+          "2",
+          "Narx bor, lekin daromad turlari ajratilmagan"
+        ],
+        [
+          "1",
+          "Narx hali sinalmoqda"
+        ],
+        [
+          "0",
+          "Narx hali belgilanmagan"
+        ]
+      ]
+    },
+    {
+      "t": "Bitta mijozga xizmat ko‘rsatish va uni topish sizga qancha turadi?",
+      "h": "Bu marja va CAC. Hali hisoblanmagan bo‘lsa, bu yomon natija emas, shunchaki ma’lumot yo‘q.",
+      "o": [
+        [
+          "3",
+          "Hisoblaganman: marja va mijoz jalb qilish xarajati aniq"
+        ],
+        [
+          "2",
+          "Taxminan bilaman"
+        ],
+        [
+          "1",
+          "Xarajat daromaddan ko‘p yoki teng"
+        ],
+        [
+          "0",
+          "Hali hisoblamaganman"
+        ]
+      ]
+    }
+  ] },
   { id: "finance", name: "Moliya va investitsiya rejasi", qs: [
-    "Oylik pul sarfi va mavjud mablag‘ yetadigan muddat ma’lum.",
-    "Investitsiya summasi va u evaziga 12–18 oyda erishiladigan natijalar yozilgan."] },
+    {
+      "t": "Oylik xarajatingiz qancha va mavjud mablag‘ necha oyga yetadi?",
+      "h": "Pul tugash muddatini bilish investor ishonchi uchun muhim.",
+      "o": [
+        [
+          "3",
+          "Aniq bilaman: oylik xarajat va oylar soni"
+        ],
+        [
+          "2",
+          "Taxminan bilaman"
+        ],
+        [
+          "1",
+          "Mablag‘ tez tugaydi, rejasi yo‘q"
+        ],
+        [
+          "0",
+          "Hali hisoblamaganman"
+        ]
+      ]
+    },
+    {
+      "t": "Qancha investitsiya kerak va u nimaga sarflanadi?",
+      "h": "Investor pulning qanday natijaga aylanishini ko‘rmoqchi.",
+      "o": [
+        [
+          "3",
+          "Summa va 12–18 oydagi aniq natijalar yozilgan"
+        ],
+        [
+          "2",
+          "Summa bor, natijalar umumiy"
+        ],
+        [
+          "1",
+          "Faqat umumiy ehtiyoj bor"
+        ],
+        [
+          "0",
+          "Hali o‘ylamaganman"
+        ]
+      ]
+    }
+  ] },
   { id: "legal", name: "Huquqiy tuzilma va risklar", qs: [
-    "Ulushlar tuzilmasi, oldingi investitsiyalar va qarzlar hujjatlashtirilgan.",
-    "Mahsulot, kod va asosiy ma’lumotlarga bo‘lgan huquqlar kompaniyaga rasmiylashtirilgan."] },
+    {
+      "t": "Kompaniya ulushlari kimlarga tegishli?",
+      "h": "Ulush tuzilmasi aniq bo‘lmasa, bitim to‘xtab qoladi.",
+      "o": [
+        [
+          "3",
+          "Hujjatlashtirilgan; oldingi investitsiya va qarzlar ma’lum"
+        ],
+        [
+          "2",
+          "Og‘zaki kelishilgan, hujjat yo‘q"
+        ],
+        [
+          "1",
+          "Nizo yoki noaniqliklar bor"
+        ],
+        [
+          "0",
+          "Hali rasmiylashtirilmagan"
+        ]
+      ]
+    },
+    {
+      "t": "Mahsulot, kod va ma’lumotlar kimga tegishli?",
+      "h": "Intellektual mulk kompaniyada bo‘lishi kerak.",
+      "o": [
+        [
+          "3",
+          "Kompaniyaga rasmiy o‘tkazilgan"
+        ],
+        [
+          "2",
+          "Asoschilarga tegishli, lekin hujjat yo‘q"
+        ],
+        [
+          "1",
+          "Pudratchi yoki boshqa shaxs yozgan, huquq o‘tmagan"
+        ],
+        [
+          "0",
+          "Bilmayman"
+        ]
+      ]
+    }
+  ] },
   { id: "ai", name: "AI mahsulot xususiyatlari", when: a => a.dir === "b2bai" || a.dir === "vai", qs: [
-    "AI mahsulotning asosiy qiymatini yaratadi (yordamchi funksiya emas) va natija aniqligi o‘lchanadi.",
-    "Ma’lumotlardan foydalanish huquqlari, tashqi AI provayderlarga qaramlik va AI xarajatlarining marjaga ta’siri baholangan."] },
+    {
+      "t": "AI mahsulotingizda qanday rol o‘ynaydi?",
+      "h": "Investor AI asosiy qiymatni yaratishini va natija ishonchli ekanini bilmoqchi.",
+      "o": [
+        [
+          "3",
+          "Asosiy qiymatni AI yaratadi va natija aniqligini o‘lchayman"
+        ],
+        [
+          "2",
+          "AI asosiy, lekin aniqlikni o‘lchamayman"
+        ],
+        [
+          "1",
+          "AI faqat yordamchi funksiya"
+        ],
+        [
+          "0",
+          "Hali aniq emas"
+        ]
+      ]
+    },
+    {
+      "t": "Ma’lumot huquqlari, tashqi AI (masalan, OpenAI) ga qaramlik va AI xarajati marjaga ta’siri baholanganmi?",
+      "h": "Bu uchta narsa AI mahsulotning asosiy riski.",
+      "o": [
+        [
+          "3",
+          "Uchalasi ham baholangan"
+        ],
+        [
+          "2",
+          "Bir-ikkitasi baholangan"
+        ],
+        [
+          "1",
+          "Qaramlik bor, lekin baholamaganman"
+        ],
+        [
+          "0",
+          "Bilmayman"
+        ]
+      ]
+    }
+  ] },
   { id: "fit", name: "Fond bilan o‘zaro moslik", qs: [
-    "Fonddan kapitaldan tashqari nima kutishingiz aniq: tanishuvlar, bozorga chiqish, mahsulot bo‘yicha yordam."] },
+    {
+      "t": "Fonddan puldan tashqari nima kutasiz?",
+      "h": "Fond tanishuvlar, bozor va tajriba bilan ham yordam bera oladi.",
+      "o": [
+        [
+          "3",
+          "Aniq bilaman: kim bilan tanishish yoki qanday yordam kerak"
+        ],
+        [
+          "2",
+          "Umumiy: tanishuvlar va tajriba"
+        ],
+        [
+          "1",
+          "Faqat pul kerak"
+        ],
+        [
+          "0",
+          "Hali o‘ylamaganman"
+        ]
+      ]
+    }
+  ] },
 ];
 
 // stage decides which blocks weigh most (a rule, not a percentage)
@@ -331,8 +734,7 @@ let steps = [], i = 0;
 function buildSteps() {
   steps = [];
   FIT.forEach(q => { if (!q.when || q.when(ans)) steps.push({ kind: "fit", group: "A. Fond fokusiga moslik", id: q.id, title: q.title, hint: q.hint, opts: q.opts }); });
-  BLOCKS.forEach(b => { if (!b.when || b.when(ans)) b.qs.forEach((text, n) => steps.push({ kind: "ready", group: "B. " + b.name, id: b.id + n, title: text,
-    hint: "Qanchalik tasdiqlay olasiz?", opts: SCALE.map(([v, l]) => [v, l]) })); });
+  BLOCKS.forEach(b => { if (!b.when || b.when(ans)) b.qs.forEach((q, n) => steps.push({ kind: "ready", group: "B. " + b.name, id: b.id + n, title: q.t, hint: q.h, opts: q.o })); });
 }
 
 const $ = id => document.getElementById(id);
