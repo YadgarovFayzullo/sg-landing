@@ -329,12 +329,13 @@ def standalone_pages():
             html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + NAV_CSS + '<style>body{padding-top:108px}@media(max-width:640px){body{padding-top:100px}}</style>', 1)
             html = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + headers[lang], html, count=1)
             js = NAV_JS
+            html = html.replace('</head>', NAV_SAME + '</head>', 1)
+            # the header is copied from /services/: mark this page as current instead (if it is in the menu)
+            html = html.replace('<div class="nav__dd is-current">', '<div class="nav__dd">').replace(' aria-current="page"', '')
+            html = html.replace(f'<a href="/{lang}/{page}/">', f'<a href="/{lang}/{page}/" aria-current="page">')
             if page in STANDALONE_EN:
                 alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}/{l}/{page}/">\n' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}/uz/{page}/">\n'
-                html = html.replace('</head>', alt + NAV_SAME + '</head>', 1)
-                # the header is copied from /services/: mark this page as current instead
-                html = html.replace('<div class="nav__dd is-current">', '<div class="nav__dd">').replace(' aria-current="page"', '')
-                html = html.replace(f'<a href="/{lang}/{page}/">', f'<a href="/{lang}/{page}/" aria-current="page">')
+                html = html.replace('</head>', alt + '</head>', 1)
                 js += '<script type="module" src="/js/i18n.js?v=20261110b"></script>\n'  # language switch (UZ / EN) in the navbar
             html = html.replace('</body>', js + '</body>', 1)
             out = os.path.join(ROOT, lang, page)
