@@ -308,7 +308,8 @@ NAV_JS = """<script>
 
 # the page's own :root overrides the site tokens; keep the navbar as on the other pages (tokens.css + .nav--page from pages.css)
 NAV_SAME = ('<style>.nav{--maxw:1240px;--gutter:clamp(16px,4vw,56px);--ease:cubic-bezier(.22,.8,.24,1)}'
-            '.nav--page{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 1px 0 var(--line)}</style>\n')
+            '.nav--page{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 1px 0 var(--line)}'
+            '.nav__dd-btn{padding:1px 6px}</style>\n')  # the page's *{padding:0} drops the browser's button padding the other pages keep
 
 # standalone pages that also have an English source (<page>/index.en.html): built to /en/<page>/ with the language switch
 STANDALONE_EN = ['sqb-ventures']
