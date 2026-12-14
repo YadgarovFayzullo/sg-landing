@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/css/tokens.css?v=20261110b">
+<link rel="stylesheet" href="/css/base.css?v=20261110b">
+<link rel="stylesheet" href="/css/nav.css?v=20261110b">
+<style>body{padding-top:108px}@media(max-width:640px){body{padding-top:100px}}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQB Ventures Multiplier · Does your startup fit the fund’s focus?</title>
+<meta name="description" content="Check in 5–7 minutes whether your startup fits SQB Ventures’ focus and how ready it is for investment. With reasons and next steps. Your answers stay in your browser.">
+<meta name="theme-color" content="#5458FF">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://startupgarage.uz/en/sqb-ventures/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Startup Garage">
+<meta property="og:title" content="SQB Ventures Multiplier · Does your startup fit the fund’s focus?">
+<meta property="og:description" content="Check fit with the fund’s focus and early investment readiness, with reasons and next steps.">
+<meta property="og:url" content="https://startupgarage.uz/en/sqb-ventures/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://startupgarage.uz/assets/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --blue:#5458FF;--blue-600:#4347F0;--blue-50:#F0F1FF;--blue-100:#E3E5FF;
+  --ink:#0B0C16;--ink-2:#2A2C3A;--muted:#6A6E82;--line:#E7E8F0;--bg:#fff;--soft:#F6F7FB;
+  --ok:#0E7A4B;--ok-bg:#E8F6EE;--warn:#8A5A00;--warn-bg:#FFF4DB;--bad:#B3261E;--bad-bg:#FDECEA;--info:#3236D6;--info-bg:#F0F1FF;
+  --r-lg:24px;--r-md:16px;--gutter:clamp(16px,4vw,48px);--maxw:1080px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{font-family:"Bricolage Grotesque",system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+section{padding:clamp(48px,7vw,96px) 0}
+.soft{background:var(--soft)}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+p{text-wrap:pretty}
+h1{font-size:clamp(36px,6vw,60px)}
+h2{font-size:clamp(28px,4vw,36px);margin-bottom:12px}
+h3{font-size:20px;line-height:28px}
+.lead{font-size:18px;line-height:28px;color:var(--ink-2);max-width:620px}
+.muted{color:var(--muted)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:999px;z-index:10}
+.skip:focus{left:8px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--gutter);max-width:calc(var(--maxw) + 2*var(--gutter));margin:0 auto}
+header.top img{display:block;height:33px;width:auto}
+.back{font-size:14px;font-weight:600;color:var(--blue);text-decoration:none}
+.back:hover{text-decoration:underline}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:999px;border:1.5px solid var(--blue);font:inherit;font-size:16px;font-weight:600;line-height:24px;text-decoration:none;cursor:pointer;background:transparent;color:var(--blue);transition:background .3s var(--ease),transform .3s var(--ease),opacity .3s var(--ease)}
+.pbtn:hover{background:var(--blue-50)}
+.pbtn:active{transform:scale(.98)}
+.pbtn:focus-visible,.opt:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.pbtn--primary{background:var(--blue);color:#fff}
+.pbtn--primary:hover{background:var(--blue-600)}
+.pbtn[disabled]{opacity:.4;pointer-events:none}
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(40px,6vw,72px)}
+.eyebrow{display:inline-block;font-size:14px;font-weight:600;color:var(--blue);background:var(--blue-50);padding:4px 12px;border-radius:999px;margin-bottom:24px}
+.hero h1{max-width:680px;margin-bottom:24px}
+.hero .lead{margin-bottom:32px}
+.hero .note{margin-top:16px;font-size:14px;color:var(--muted);max-width:560px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:32px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
+.soft .card{border-color:transparent}
+.card h3{margin-bottom:8px}
+.card ul{margin:12px 0 0 20px;color:var(--ink-2)}
+.card li{margin-top:4px}
+.card p{color:var(--ink-2)}
+/* checker */
+#check{padding-top:clamp(32px,5vw,64px)}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,4vw,40px);max-width:760px;margin:32px auto 0}
+.progress{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);margin-bottom:24px}
+.bar{flex:1;height:4px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);transform-origin:left;transition:transform .5s var(--ease)}
+.q-group{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:8px}
+.q-title{font-size:clamp(22px,3vw,28px);font-weight:600;line-height:1.2;letter-spacing:-.01em;margin-bottom:8px;text-wrap:balance}
+.q-hint{font-size:14px;color:var(--muted);margin-bottom:24px}
+fieldset{border:0}
+.opts{display:grid;gap:8px;margin-top:24px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:16px;border:1.5px solid var(--line);border-radius:var(--r-md);cursor:pointer;transition:border-color .3s var(--ease),background .3s var(--ease)}
+.opt:hover{border-color:var(--blue)}
+.opt input{margin-top:4px;accent-color:var(--blue);width:16px;height:16px;flex:none}
+.opt:has(input:checked){border-color:var(--blue);background:var(--blue-50)}
+.opt span{line-height:24px}
+.opt small{display:block;color:var(--muted);font-size:14px;line-height:20px}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin-top:32px}
+.hidden{display:none!important}
+/* result */
+.res h2{margin-bottom:8px}
+.res-block{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;margin-top:16px}
+.res-block .kicker{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.verdict{display:inline-block;font-size:20px;font-weight:600;padding:8px 16px;border-radius:var(--r-md);margin-bottom:12px}
+.v-ok{background:var(--ok-bg);color:var(--ok)}.v-warn{background:var(--warn-bg);color:var(--warn)}.v-bad{background:var(--bad-bg);color:var(--bad)}.v-info{background:var(--info-bg);color:var(--info)}
+.res ul{margin:8px 0 0 20px;color:var(--ink-2)}
+.res li{margin-top:4px}
+.res h3{margin-top:24px;font-size:16px;line-height:24px}
+.blocks{display:grid;gap:8px;margin-top:16px}
+.brow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:var(--r-md);background:var(--soft)}
+.tag{font-size:14px;font-weight:600;padding:2px 12px;border-radius:999px;white-space:nowrap}
+.disc{margin-top:24px;padding:16px;border-radius:var(--r-md);background:var(--soft);font-size:14px;color:var(--ink-2)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+/* faq */
+.faq{display:grid;gap:8px;margin-top:32px;max-width:760px}
+details{border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;background:var(--bg)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--blue);font-size:20px;line-height:24px}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px;color:var(--ink-2)}
+footer{padding:32px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{transform:none}.bar i,.pbtn,.opt{transition:none}html{scroll-behavior:auto}}
+</style>
+<style>.nav{--maxw:1240px;--gutter:clamp(16px,4vw,56px);--ease:cubic-bezier(.22,.8,.24,1)}.nav--page{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 1px 0 var(--line)}.nav__dd-btn{padding:1px 6px}</style>
+<link rel="alternate" hreflang="uz" href="https://startupgarage.uz/uz/sqb-ventures/">
+<link rel="alternate" hreflang="en" href="https://startupgarage.uz/en/sqb-ventures/">
+<link rel="alternate" hreflang="x-default" href="https://startupgarage.uz/uz/sqb-ventures/">
+</head>
+<body>
+<header class="nav nav--page" id="nav">
+    <div class="testbar" role="status"><span class="testbar__dot" aria-hidden="true"></span>The site is running in test mode — some information may change</div>
+    <div class="nav__inner">
+      <a class="nav__logo" href="/en/" aria-label="Startup Garage"><img class="logo logo--day" src="/assets/logo.svg" alt="Startup Garage" width="112" height="33"></a>
+      <nav class="nav__links" aria-label="Main menu">
+        <a href="https://sgfounders.school/?utm_source=startupgarage" target="_blank" rel="noopener">Founders Community</a>
+        <div class="nav__dd"><button type="button" class="nav__dd-btn" aria-haspopup="true" aria-expanded="false">Company <svg class="nav__caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav__menu"><a href="/en/services/">Services</a><a href="/en/for-partners/">For partners</a><a href="/en/sg-women/">SG Women</a><a href="/en/grand-demo-day/">Grand Demo Day</a><a href="/en/media/">Media</a><a href="/en/branches/">Branches</a><a href="/en/books/">Books</a><a href="/en/team/">Team</a></div></div>
+        <a href="/en/portfolio/">Portfolio</a>
+        <a href="/en/blog/">Blog</a>
+        <a href="/en/sqb-ventures/" aria-current="page">Multiplier</a>
+      </nav>
+      <a class="btn btn--primary btn--sm nav__cta" href="https://resident.startupgarage.uz" target="_blank" rel="noopener">Become a resident <span class="btn__arrow" aria-hidden="true">→</span></a>
+      <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+    <div class="nav__mobile" id="mobileMenu">
+      <a href="https://sgfounders.school/?utm_source=startupgarage" target="_blank" rel="noopener">Founders Community</a>
+      <p class="nav__group">Company</p>
+      <a class="nav__sub" href="/en/services/">Services</a>
+      <a class="nav__sub" href="/en/for-partners/">For partners</a>
+      <a class="nav__sub" href="/en/sg-women/">SG Women</a>
+      <a class="nav__sub" href="/en/grand-demo-day/">Grand Demo Day</a>
+      <a class="nav__sub" href="/en/media/">Media</a>
+      <a class="nav__sub" href="/en/branches/">Branches</a>
+      <a class="nav__sub" href="/en/books/">Books</a>
+      <a class="nav__sub" href="/en/team/">Team</a>
+      <a href="/en/portfolio/">Portfolio</a>
+      <a href="/en/blog/">Blog</a>
+        <a href="/en/sqb-ventures/" aria-current="page">Multiplier</a>
+      <div class="nav__soc"><a href="https://t.me/startupgarage_uz" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.5 4.5 2.9 11.7c-.8.3-.8 1.4 0 1.7l4.6 1.4 1.8 5.4c.2.6 1 .8 1.4.3l2.6-2.5 4.6 3.4c.6.4 1.4.1 1.6-.6l3-14.5c.2-.8-.6-1.4-1-.8Zm-3.6 3.6-8.4 7.6-.3 3.2-1.4-4.4 10.1-6.4Z"/></svg></a><a href="https://www.instagram.com/startupgarage_uz/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a><a href="https://www.linkedin.com/company/startupgarageuz" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.600 4.800 6V21h-4v-5.200c0-1.300 0-2.900-1.800-2.900s-2.100 1.400-2.100 2.800V21h-4V9.500Z"/></svg></a><a href="https://www.youtube.com/@startupgarage_uz" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800ZM10 15V9l5.200 3L10 15Z"/></svg></a></div>
+      <a class="btn btn--primary" href="https://resident.startupgarage.uz" target="_blank" rel="noopener">Become a resident →</a>
+    </div>
+  </header>
+<a class="skip" href="#check">Skip to the questionnaire</a>
+
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Pilot methodology · Based on SQB Ventures criteria</span>
+    <h1>Does your startup fit SQB Ventures’ focus?</h1>
+    <p class="lead">Check fit with the fund’s focus and early investment readiness separately. The result shows the reasons, your strengths and the next steps.</p>
+    <a class="pbtn pbtn--primary" href="#check" id="startBtn">Start the check →</a>
+    <p class="note">About 5–7 minutes. Your answers stay in your browser and are not sent anywhere. The result is not a guarantee of investment.</p>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2 class="reveal">Two separate assessments</h2>
+    <p class="lead reveal">Even a good startup may not match a particular fund’s sectors or stage. That is why fit and readiness are kept apart.</p>
+    <div class="cards">
+      <div class="card reveal">
+        <h3>A. Fit with the fund’s focus</h3>
+        <p>Stage, sector, customer type and geography are checked.</p>
+        <ul>
+          <li>From Early Seed to Pre-Series A</li>
+          <li>FinTech / BankTech, B2B AI / SaaS, Vertical AI, B2B E-Commerce, B2B Marketplace</li>
+          <li>B2B only; pure consumer apps are not considered</li>
+          <li>Central Asia, especially Uzbekistan</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>B. Investment readiness</h3>
+        <p>Answers on team, product, market, traction, economics and risks are assessed by how well they are backed up.</p>
+        <ul>
+          <li>Backed by evidence</li>
+          <li>In place, but undocumented</li>
+          <li>Partial or needs checking</li>
+          <li>No data yet: this is not a negative result</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="check">
+  <div class="wrap">
+    <h2 style="text-align:center">Questionnaire</h2>
+    <div class="panel" id="panel" aria-live="polite">
+      <div id="quiz">
+        <div class="progress"><span id="pcount">1 / 1</span><div class="bar"><i id="pbar" style="transform:scaleX(0)"></i></div></div>
+        <div class="q-group" id="qgroup"></div>
+        <fieldset>
+          <legend class="q-title" id="qtitle"></legend>
+          <p class="q-hint" id="qhint"></p>
+          <div class="opts" id="qopts"></div>
+        </fieldset>
+        <div class="qnav">
+          <button class="pbtn" type="button" id="prev">← Back</button>
+          <button class="pbtn pbtn--primary" type="button" id="next" disabled>Next →</button>
+        </div>
+      </div>
+      <div class="res hidden" id="result" tabindex="-1"></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2 class="reveal">Questions and answers</h2>
+    <div class="faq reveal">
+      <details><summary>What does the result mean?</summary><p>It is an early pointer: whether the startup fits the fund’s focus and which areas need strengthening. The final decision is made after due diligence, deal terms and the relevant approval processes.</p></details>
+      <details><summary>Why is there no overall score?</summary><p>The fund’s current charter sets no single percentage weights or pass thresholds. A score could be mistaken for the probability of getting investment: 80 out of 100 does not mean an 80 percent chance. So only the status and recommendations are shown.</p></details>
+      <details><summary>If I don’t fit the focus, is my project bad?</summary><p>No. Not fitting says nothing about the quality of the startup. It simply means you should look for investors with a different mandate. Readiness is assessed separately.</p></details>
+      <details><summary>If I answer “no data”, does the result get worse?</summary><p>Missing data is not scored the same as a negative result. For example, an LTV that has not yet been reliably calculated does not mean it is low. Such areas are marked “not enough data”.</p></details>
+      <details><summary>Are my answers saved?</summary><p>No. Everything is calculated in your browser only. Answers are not sent to a server and are gone when you close the page.</p></details>
+      <details><summary>Is this SQB Ventures’ official model?</summary><p>No. This is the platform’s pilot methodology, not the fund’s official scoring model. The questionnaire is based on the focus and assessment areas the fund has stated; weights and pass thresholds have to be agreed with the fund separately.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Startup Garage · Made in Uzbekistan. Built for the World</span>
+    <a href="/en/">startupgarage.uz</a>
+  </div>
+</footer>
+
+<script>
+{
+const EXCLUDED = ["edtech", "med", "hr", "legal", "prop"];
+const EXCL_NAME = { edtech: "EdTech", med: "MedTech and HealthTech", hr: "HRTech", legal: "LegalTech", prop: "PropTech" };
+
+// ---- A. fund fit (rules, not points) ----
+const FIT = [
+  { id: "stage", title: "What stage is the startup at now?", hint: "The fund looks at Early Seed to Pre-Series A.",
+    opts: [["idea", "Idea or prototype stage", "No working product yet"], ["early", "Early Seed", "A working product, early demand, a team that delivers"],
+      ["seed", "Seed", "Sales are repeatable, customers are staying"], ["prea", "Pre-Series A", "Steady growth, unit economics, ready to scale"],
+      ["later", "Series A and later"], ["unsure", "Not sure"]] },
+  { id: "dir", title: "What sector does the startup work in?", hint: "Choose the closest one.",
+    opts: [["fintech", "FinTech / BankTech"], ["b2bai", "B2B AI / SaaS", "AI and software services for businesses"],
+      ["vai", "Vertical AI", "AI for a specific industry or business process"], ["b2bec", "B2B E-Commerce", "Trade and procurement between businesses"],
+      ["b2bmp", "B2B Marketplace", "Exchange of goods or services between businesses"], ["edtech", "EdTech"], ["med", "MedTech or HealthTech"], ["hr", "HRTech"],
+      ["legal", "LegalTech"], ["prop", "PropTech"], ["consumer", "Consumer app (for end users)"], ["other", "Other sector"]] },
+  { id: "vsector", when: a => a.dir === "vai", title: "Which industry does your Vertical AI serve?", hint: "Being built on AI does not automatically put a product in the fund’s focus.",
+    opts: [["fin", "Finance and banking processes"], ["trade", "Trade, procurement, supply, logistics"], ["biz", "Other business processes", "For example, manufacturing or construction"],
+      ["edtech", "Education"], ["med", "Medicine and healthcare"], ["hr", "Staffing and HR"], ["legal", "Law"], ["prop", "Real estate"], ["unsure", "Not clear"]] },
+  { id: "customer", title: "Who is the product’s main buyer and payer?", hint: "E-Commerce and Marketplace are considered in B2B only.",
+    opts: [["b2b", "Businesses (B2B)"], ["b2c", "End consumers (B2C)"], ["mixed", "Both"], ["unsure", "Not clear yet"]] },
+  { id: "geo", title: "Where is the company registered and where does it operate?", hint: "Main focus: Central Asia, especially Uzbekistan.",
+    opts: [["uz", "In Uzbekistan"], ["ca", "In another Central Asian country"], ["abroad", "In another country", "Separate conditions apply to foreign projects"], ["unsure", "Not clear yet"]] },
+];
+
+// ---- B. readiness blocks ----
+const BLOCKS = [
+  { id: "team", name: "Team", qs: [
+    {
+      "t": "How much time do the founders spend on the project?",
+      "h": "Investors look at how committed the team is to the project.",
+      "o": [
+        [
+          "3",
+          "All founders work full time"
+        ],
+        [
+          "2",
+          "Some full time, the others part time"
+        ],
+        [
+          "1",
+          "All founders part time, alongside other jobs"
+        ],
+        [
+          "0",
+          "We haven’t agreed on this yet"
+        ]
+      ]
+    },
+    {
+      "t": "Who in the team owns product, technology and sales?",
+      "h": "A strong team has an owner for all three.",
+      "o": [
+        [
+          "3",
+          "There is a separate person for each of the three"
+        ],
+        [
+          "2",
+          "Two are covered, one is missing"
+        ],
+        [
+          "1",
+          "One person does everything"
+        ],
+        [
+          "0",
+          "Roles are not divided yet"
+        ]
+      ]
+    }
+  ] },
+  { id: "problem", name: "Problem and customer value", qs: [
+    {
+      "t": "Have you talked to potential customers?",
+      "h": "The customer should be the one saying the problem is real.",
+      "o": [
+        [
+          "3",
+          "Yes, many conversations, and I wrote down the findings"
+        ],
+        [
+          "2",
+          "Yes, but I didn’t write down the findings"
+        ],
+        [
+          "1",
+          "Only with friends and acquaintances"
+        ],
+        [
+          "0",
+          "I haven’t talked to customers yet"
+        ]
+      ]
+    },
+    {
+      "t": "How does the customer solve this problem today?",
+      "h": "Knowing the current solution and its weaknesses shows your advantage.",
+      "o": [
+        [
+          "3",
+          "I know exactly: the method, its cost and weaknesses are written down"
+        ],
+        [
+          "2",
+          "I know roughly"
+        ],
+        [
+          "1",
+          "I think they don’t solve it, but I haven’t checked"
+        ],
+        [
+          "0",
+          "I haven’t looked into it yet"
+        ]
+      ]
+    },
+    {
+      "t": "Have customers paid for your product or agreed to try it?",
+      "h": "Paid use is the strongest proof of demand.",
+      "o": [
+        [
+          "3",
+          "Yes, there are paid contracts or payments"
+        ],
+        [
+          "2",
+          "There are pilots, but not paid yet"
+        ],
+        [
+          "1",
+          "Customers agreed verbally, but nothing has started"
+        ],
+        [
+          "0",
+          "Nothing like that yet"
+        ]
+      ]
+    }
+  ] },
+  { id: "product", name: "Product and technology", qs: [
+    {
+      "t": "What state is your product in now?",
+      "h": "The fund wants to see a working product.",
+      "o": [
+        [
+          "3",
+          "It works and customers are using it"
+        ],
+        [
+          "2",
+          "I can show a demo, but customers don’t use it yet"
+        ],
+        [
+          "1",
+          "There is a prototype or design, or only an idea so far"
+        ],
+        [
+          "0",
+          "Work on the product hasn’t started"
+        ]
+      ]
+    }
+  ] },
+  { id: "market", name: "Market and competition", qs: [
+    {
+      "t": "How have you sized the market?",
+      "h": "TAM/SAM/SOM: the total market, the part open to you and the part you can realistically win.",
+      "o": [
+        [
+          "3",
+          "Calculated it: from the segment, number of customers and average deal size"
+        ],
+        [
+          "2",
+          "Taken from an external report, no calculation of my own"
+        ],
+        [
+          "1",
+          "I can give a rough number"
+        ],
+        [
+          "0",
+          "I haven’t sized it yet"
+        ]
+      ]
+    },
+    {
+      "t": "Do you know your competitors?",
+      "h": "You need to explain why a customer would pick you.",
+      "o": [
+        [
+          "3",
+          "There is a list: who they are, their prices and how they differ from you"
+        ],
+        [
+          "2",
+          "I know the main ones, but haven’t written them down"
+        ],
+        [
+          "1",
+          "I think there are no competitors"
+        ],
+        [
+          "0",
+          "I haven’t looked into it yet"
+        ]
+      ]
+    }
+  ] },
+  { id: "traction", name: "Traction and growth", qs: [
+    {
+      "t": "How has your revenue changed over the last 3–6 months?",
+      "h": "Investors look at the growth trend, not a one-off number.",
+      "o": [
+        [
+          "3",
+          "There is revenue and I track it month by month"
+        ],
+        [
+          "2",
+          "There is revenue, but no monthly tracking"
+        ],
+        [
+          "1",
+          "No revenue, but there are users or pilots"
+        ],
+        [
+          "0",
+          "No revenue and no tracking yet"
+        ]
+      ]
+    },
+    {
+      "t": "Do customers come back or renew their contracts?",
+      "h": "Keeping customers (retention) shows the quality of growth.",
+      "o": [
+        [
+          "3",
+          "I calculate retention or churn by cohort"
+        ],
+        [
+          "2",
+          "I know roughly, but haven’t calculated it"
+        ],
+        [
+          "1",
+          "Many customers leave or don’t come back"
+        ],
+        [
+          "0",
+          "We can’t measure it yet"
+        ]
+      ]
+    }
+  ] },
+  { id: "economics", name: "Business model and unit economics", qs: [
+    {
+      "t": "How does the product make money?",
+      "h": "Recurring revenue (subscriptions) is worth more than one-off revenue.",
+      "o": [
+        [
+          "3",
+          "Pricing is set; recurring and one-off revenue are tracked separately"
+        ],
+        [
+          "2",
+          "There is pricing, but revenue types aren’t separated"
+        ],
+        [
+          "1",
+          "Pricing is still being tested"
+        ],
+        [
+          "0",
+          "Pricing isn’t set yet"
+        ]
+      ]
+    },
+    {
+      "t": "How much does it cost you to serve one customer and to win them?",
+      "h": "This is margin and CAC. If it isn’t calculated yet, that’s not a bad result, just missing data.",
+      "o": [
+        [
+          "3",
+          "Calculated: margin and customer acquisition cost are known"
+        ],
+        [
+          "2",
+          "I know roughly"
+        ],
+        [
+          "1",
+          "Costs are equal to or higher than revenue"
+        ],
+        [
+          "0",
+          "I haven’t calculated it yet"
+        ]
+      ]
+    }
+  ] },
+  { id: "finance", name: "Finance and investment plan", qs: [
+    {
+      "t": "What is your monthly burn and how many months of runway do you have?",
+      "h": "Knowing when the money runs out matters for investor trust.",
+      "o": [
+        [
+          "3",
+          "I know exactly: monthly burn and number of months"
+        ],
+        [
+          "2",
+          "I know roughly"
+        ],
+        [
+          "1",
+          "Money will run out soon and there’s no plan"
+        ],
+        [
+          "0",
+          "I haven’t calculated it yet"
+        ]
+      ]
+    },
+    {
+      "t": "How much investment do you need and what will it be spent on?",
+      "h": "An investor wants to see what results the money turns into.",
+      "o": [
+        [
+          "3",
+          "The amount and concrete results for 12–18 months are written down"
+        ],
+        [
+          "2",
+          "There is an amount, the results are general"
+        ],
+        [
+          "1",
+          "Only a general need"
+        ],
+        [
+          "0",
+          "I haven’t thought about it yet"
+        ]
+      ]
+    }
+  ] },
+  { id: "legal", name: "Legal structure and risks", qs: [
+    {
+      "t": "Who owns the company’s shares?",
+      "h": "If the ownership structure is unclear, the deal stalls.",
+      "o": [
+        [
+          "3",
+          "Documented; previous investments and debts are known"
+        ],
+        [
+          "2",
+          "Agreed verbally, no documents"
+        ],
+        [
+          "1",
+          "There are disputes or unclear points"
+        ],
+        [
+          "0",
+          "Not formalised yet"
+        ]
+      ]
+    },
+    {
+      "t": "Who owns the product, code and data?",
+      "h": "Intellectual property should belong to the company.",
+      "o": [
+        [
+          "3",
+          "Formally transferred to the company"
+        ],
+        [
+          "2",
+          "Owned by the founders, but no documents"
+        ],
+        [
+          "1",
+          "Written by a contractor or someone else, rights not transferred"
+        ],
+        [
+          "0",
+          "I don’t know"
+        ]
+      ]
+    }
+  ] },
+  { id: "ai", name: "AI product specifics", when: a => a.dir === "b2bai" || a.dir === "vai", qs: [
+    {
+      "t": "What role does AI play in your product?",
+      "h": "An investor wants to know that AI creates the core value and that its output is reliable.",
+      "o": [
+        [
+          "3",
+          "AI creates the core value and I measure output accuracy"
+        ],
+        [
+          "2",
+          "AI is core, but I don’t measure accuracy"
+        ],
+        [
+          "1",
+          "AI is only a supporting feature"
+        ],
+        [
+          "0",
+          "Not clear yet"
+        ]
+      ]
+    },
+    {
+      "t": "Have you assessed data rights, dependence on external AI (e.g. OpenAI) and the impact of AI costs on margin?",
+      "h": "These three are the main risks of an AI product.",
+      "o": [
+        [
+          "3",
+          "All three are assessed"
+        ],
+        [
+          "2",
+          "One or two are assessed"
+        ],
+        [
+          "1",
+          "There is a dependence, but I haven’t assessed it"
+        ],
+        [
+          "0",
+          "I don’t know"
+        ]
+      ]
+    }
+  ] },
+  { id: "fit", name: "Mutual fit with the fund", qs: [
+    {
+      "t": "What do you expect from the fund besides money?",
+      "h": "A fund can also help with introductions, market access and experience.",
+      "o": [
+        [
+          "3",
+          "I know exactly: who I need to meet or what help I need"
+        ],
+        [
+          "2",
+          "In general: introductions and experience"
+        ],
+        [
+          "1",
+          "Only money"
+        ],
+        [
+          "0",
+          "I haven’t thought about it yet"
+        ]
+      ]
+    }
+  ] },
+];
+
+// stage decides which blocks weigh most (a rule, not a percentage)
+const KEY = {
+  early: ["team", "problem", "product"],
+  seed: ["team", "product", "traction"],
+  prea: ["team", "traction", "economics", "finance"],
+};
+const STAGE_NOTE = {
+  early: "At Early Seed the focus is on a working product, early demand and the team’s ability to deliver.",
+  seed: "At Seed the focus is on repeatable sales and customer retention.",
+  prea: "At Pre-Series A the focus is on steady growth, unit economics and readiness to scale.",
+};
+const TIPS = {
+  team: "Identify the missing skills and write a plan to fill them.",
+  problem: "Validate demand through customer interviews, pilots or paid use.",
+  product: "Prepare a working demo and a 12-month product roadmap.",
+  market: "Write down the key assumptions behind TAM/SAM/SOM; compare yourself with competitors.",
+  traction: "Analyse pilot-to-paid conversion; calculate retention and churn by cohort; if revenue depends on one or two customers, diversify the base.",
+  economics: "Calculate cost to serve, margin and customer acquisition cost.",
+  finance: "Tie spending to concrete results and deadlines.",
+  legal: "Document the rights to the product and code; formalise the ownership structure.",
+  ai: "Assess AI output accuracy, data rights and the impact of AI costs on margin.",
+  fit: "Write down clearly what you expect from the fund beyond capital.",
+};
+
+const ans = {};
+let steps = [], i = 0;
+
+function buildSteps() {
+  steps = [];
+  FIT.forEach(q => { if (!q.when || q.when(ans)) steps.push({ kind: "fit", group: "A. Fit with the fund’s focus", id: q.id, title: q.title, hint: q.hint, opts: q.opts }); });
+  BLOCKS.forEach(b => { if (!b.when || b.when(ans)) b.qs.forEach((q, n) => steps.push({ kind: "ready", group: "B. " + b.name, id: b.id + n, title: q.t, hint: q.h, opts: q.o })); });
+}
+
+const $ = id => document.getElementById(id);
+function render() {
+  buildSteps();
+  const s = steps[i];
+  $("pcount").textContent = (i + 1) + " / " + steps.length;
+  $("pbar").style.transform = "scaleX(" + (i / steps.length) + ")";
+  $("qgroup").textContent = s.group;
+  $("qtitle").textContent = s.title;
+  $("qhint").textContent = s.hint || "";
+  const box = $("qopts"); box.textContent = "";
+  s.opts.forEach(([v, label, sub]) => {
+    const l = document.createElement("label"); l.className = "opt";
+    const r = document.createElement("input"); r.type = "radio"; r.name = "q"; r.value = v; r.checked = ans[s.id] === v;
+    r.addEventListener("change", () => { ans[s.id] = v; $("next").disabled = false; });
+    const t = document.createElement("span"); t.textContent = label;
+    if (sub) { const sm = document.createElement("small"); sm.textContent = sub; t.appendChild(sm); }
+    l.append(r, t); box.appendChild(l);
+  });
+  $("next").disabled = ans[s.id] === undefined;
+  $("next").textContent = i === steps.length - 1 ? "See the result" : "Next →";
+  $("prev").style.visibility = i === 0 ? "hidden" : "visible";
+}
+
+function fitResult() {
+  const bad = [], ask = [];
+  const st = ans.stage;
+  if (st === "idea") bad.push("Stage: the fund starts at Early Seed; the idea stage is too early.");
+  if (st === "later") bad.push("Stage: the fund looks at startups up to Pre-Series A.");
+  if (st === "unsure") ask.push("Pin down your stage and back it with results.");
+  if (EXCLUDED.includes(ans.dir)) bad.push("Sector: " + EXCL_NAME[ans.dir] + " is not on the list of sectors the fund considers.");
+  if (ans.dir === "consumer") bad.push("Sector: pure consumer apps are not considered.");
+  if (ans.dir === "other") ask.push("Sector: you need to confirm that your industry falls within the listed sectors.");
+  if (ans.dir === "vai") {
+    if (EXCLUDED.includes(ans.vsector)) bad.push("Vertical AI: " + EXCL_NAME[ans.vsector] + " is on the exclusion list; being built on AI does not put the product in focus.");
+    else if (ans.vsector === "unsure") ask.push("Clarify which industry or business process your Vertical AI automates.");
+  }
+  if (ans.customer === "b2c") bad.push((["b2bec", "b2bmp"].includes(ans.dir) ? "E-Commerce and Marketplace are considered in B2B only" : "Products aimed only at end consumers are not considered") + ": the buyer and payer is not a business.");
+  if (ans.customer === "mixed") ask.push("Customer type: confirm that the main payer is a business (B2B share).");
+  if (ans.customer === "unsure") ask.push("Define who the main buyer and payer are.");
+  if (ans.geo === "abroad") ask.push("Geography: separate conditions apply to foreign projects; registration and ownership structure are checked.");
+  if (ans.geo === "unsure") ask.push("Define where the company is registered and which markets it operates in.");
+  if (bad.length) return { key: "bad", label: "Not a fit", cls: "v-bad", reasons: bad, ask };
+  if (ask.length) return { key: "ask", label: "Needs clarification", cls: "v-warn", reasons: ask, ask: [] };
+  return { key: "ok", label: "Fit", cls: "v-ok", reasons: ["Stage, sector, customer type and geography match the fund’s focus."], ask: [] };
+}
+
+function blockStates() {
+  return BLOCKS.filter(b => !b.when || b.when(ans)).map(b => {
+    const v = b.qs.map((_, n) => Number(ans[b.id + n]));
+    let state;
+    if (v.some(x => x === 0)) state = "nodata";
+    else if (v.some(x => x === 1)) state = "weak";
+    else if (v.every(x => x === 3)) state = "proven";
+    else state = "claimed";
+    return { id: b.id, name: b.name, state };
+  });
+}
+const TAGS = {
+  proven: ["Backed by evidence", "v-ok"], claimed: ["In place, needs evidence", "v-info"],
+  weak: ["Needs improvement", "v-warn"], nodata: ["Not enough data", "v-info"],
+};
+
+function readyResult(states) {
+  const key = KEY[ans.stage] || KEY.early;
+  const k = states.filter(s => key.includes(s.id));
+  const rest = states.filter(s => !key.includes(s.id));
+  const keyNo = k.filter(s => s.state === "nodata").length;
+  const keyWeak = k.filter(s => s.state === "weak").length;
+  const restBad = rest.filter(s => s.state === "weak" || s.state === "nodata").length;
+  if (keyNo * 2 >= k.length) return { label: "Not enough data to assess", cls: "v-info" };
+  if (keyNo || keyWeak || restBad >= 4) return { label: "Some areas need improvement", cls: "v-warn" };
+  return { label: "Recommended for detailed review", cls: "v-ok" };
+}
+
+function li(items) { return items.map(t => "<li>" + t + "</li>").join(""); }
+
+function showResult() {
+  const fit = fitResult(), states = blockStates(), ready = readyResult(states);
+  const strong = states.filter(s => s.state === "proven" || s.state === "claimed").map(s => s.name);
+  const missing = states.filter(s => s.state === "nodata").map(s => s.name);
+  const weak = states.filter(s => s.state === "weak").map(s => s.name);
+  const tips = states.filter(s => s.state === "weak" || s.state === "nodata").map(s => TIPS[s.id]);
+  if (fit.key === "bad") tips.push("Look for investors with a matching mandate; don’t read this as a sign of low startup quality.");
+  const fitNote = STAGE_NOTE[ans.stage] ? "<p class=\"muted\" style=\"margin-top:12px;font-size:14px\">" + STAGE_NOTE[ans.stage] + "</p>" : "";
+  const evidence = ["Pitch deck", "Product demo", "Trend of key metrics", "Financial plan", "Ownership structure details"];
+  const R = $("result");
+  R.innerHTML =
+    "<h2>Result</h2><p class=\"muted\">Two separate assessments: fit and readiness do not offset each other.</p>" +
+    "<div class=\"res-block\"><div class=\"kicker\">A. Fit with the fund’s focus</div><div class=\"verdict " + fit.cls + "\">" + fit.label + "</div><ul>" + li(fit.reasons) + "</ul>" +
+      (fit.ask.length ? "<h3>Further clarification</h3><ul>" + li(fit.ask) + "</ul>" : "") + "</div>" +
+    "<div class=\"res-block\"><div class=\"kicker\">B. Early investment readiness</div><div class=\"verdict " + ready.cls + "\">" + ready.label + "</div>" + fitNote +
+      "<div class=\"blocks\">" + states.map(s => "<div class=\"brow\"><span>" + s.name + "</span><span class=\"tag " + TAGS[s.state][1] + "\">" + TAGS[s.state][0] + "</span></div>").join("") + "</div>" +
+      (strong.length ? "<h3>Strengths</h3><ul>" + li(strong) + "</ul>" : "") +
+      (missing.length ? "<h3>Missing data</h3><ul>" + li(missing) + "</ul><p class=\"muted\" style=\"font-size:14px;margin-top:8px\">Missing data is not scored the same as a negative result.</p>" : "") +
+      (weak.length ? "<h3>Main risks or weak spots</h3><ul>" + li(weak) + "</ul>" : "") + "</div>" +
+    (tips.length ? "<div class=\"res-block\"><div class=\"kicker\">Concrete next steps</div><ul>" + li(tips) + "</ul></div>" : "") +
+    "<div class=\"res-block\"><div class=\"kicker\">Evidence for a re-assessment</div><ul>" + li(evidence) + "</ul></div>" +
+    "<p class=\"disc\">This result is not a guarantee or a probability of investment. It is the platform’s pilot methodology, not SQB Ventures’ official scoring model. The final investment decision is made after due diligence, agreeing deal terms and the relevant approval processes.</p>" +
+    "<div class=\"actions\"><button class=\"pbtn pbtn--primary\" type=\"button\" id=\"again\">Start over</button><a class=\"pbtn\" href=\"/en/\">Home</a></div>";
+  $("quiz").classList.add("hidden"); R.classList.remove("hidden"); R.focus({ preventScroll: true });
+  $("panel").scrollIntoView({ block: "start", behavior: "smooth" });
+  $("again").addEventListener("click", () => { Object.keys(ans).forEach(k => delete ans[k]); i = 0; R.classList.add("hidden"); $("quiz").classList.remove("hidden"); render(); $("panel").scrollIntoView({ block: "start" }); });
+}
+
+$("next").addEventListener("click", () => { if (i === steps.length - 1) showResult(); else { i++; render(); } });
+$("prev").addEventListener("click", () => { if (i > 0) { i--; render(); } });
+render();
+
+// reveal once on entering the viewport
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+}
+</script>
+<script>
+(function () {
+  var nav = document.getElementById('nav'), burger = document.getElementById('burger');
+  burger.addEventListener('click', function () {
+    var open = !nav.classList.contains('is-open');
+    nav.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('#mobileMenu a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); }); });
+  document.querySelectorAll('.nav__dd').forEach(function (dd) {
+    var b = dd.querySelector('.nav__dd-btn');
+    function close() { dd.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); }
+    b.addEventListener('click', function () { var o = !dd.classList.contains('is-open'); dd.classList.toggle('is-open', o); b.setAttribute('aria-expanded', String(o)); });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  });
+})();
+</script>
+<script type="module" src="/js/i18n.js?v=20261110b"></script>
+</body>
+</html>
