@@ -178,8 +178,8 @@ def rewrite(html, lang, slug, page=None):
     html = re.sub(r'<title>.*?</title>', lambda m: f'<title>{H.escape(t["title"], quote=False)}</title>', html, count=1, flags=re.S)
     html = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{H.escape(t["description"], quote=True)}">', html, count=1)
     html = html.replace('</head>', alt + block + '</head>', 1)
-    # SQB Ventures page exists in uz only: every language links to it
-    html = html.replace('<a href="/blog">Blog</a>', '<a href="/blog">Blog</a>\n        <a href="/uz/sqb-ventures/">' + ('Multiplier' if lang == 'en' else 'Multiplikator') + '</a>')
+    # SQB Ventures page (standalone, uz + en): each language links to its own version
+    html = html.replace('<a href="/blog">Blog</a>', '<a href="/blog">Blog</a>\n        <a href="/' + lang + '/sqb-ventures/">' + ('Multiplier' if lang == 'en' else 'Multiplikator') + '</a>')
     slugs = '|'.join(SLUGS)
     html = re.sub(rf'href="/({slugs})(#[^"]*)?"', lambda m: f'href="/{lang}/{m.group(1)}/{m.group(2) or ""}"', html)
     html = re.sub(r'href="/(blog/[^"]+)"', rf'href="/{lang}/\1"', html)
@@ -306,21 +306,40 @@ NAV_JS = """<script>
 </script>
 """
 
+# the page's own :root overrides the site tokens; keep the navbar as on the other pages (tokens.css + .nav--page from pages.css)
+NAV_SAME = ('<style>.nav{--maxw:1240px;--gutter:clamp(16px,4vw,56px);--ease:cubic-bezier(.22,.8,.24,1)}'
+            '.nav--page{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 1px 0 var(--line)}</style>\n')
+
+# standalone pages that also have an English source (<page>/index.en.html): built to /en/<page>/ with the language switch
+STANDALONE_EN = ['sqb-ventures']
+
 def standalone_pages():
-    """Own-styled pages (venture-builders/, sqb-ventures/, uz only) -> uz/<page>/ with the site navbar of the inner pages."""
-    inner = open(os.path.join(ROOT, 'uz', 'services', 'index.html'), encoding='utf-8').read()
-    header = re.search(r'<header class="nav nav--page".*?</header>', inner, re.S).group(0)
-    header = header.replace('class="nav__logo" href="#"', 'class="nav__logo" href="/uz/"')
+    """Own-styled pages (venture-builders/, sqb-ventures/) -> uz/<page>/ (and en/<page>/ for STANDALONE_EN) with the site navbar of the inner pages."""
+    headers = {}
+    for lang in LANGS:
+        inner = open(os.path.join(ROOT, lang, 'services', 'index.html'), encoding='utf-8').read()
+        header = re.search(r'<header class="nav nav--page".*?</header>', inner, re.S).group(0)
+        headers[lang] = header.replace('class="nav__logo" href="#"', f'class="nav__logo" href="/{lang}/"')
     for page in STANDALONE:
-        html = open(os.path.join(ROOT, page, 'index.html'), encoding='utf-8').read()
-        html = re.sub(r'<header class="top">.*?</header>', '', html, flags=re.S)
-        html = re.sub(r'<nav class="snav".*?</nav>', '', html, count=1, flags=re.S)  # the page's own bar: the site navbar replaces it
-        html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + NAV_CSS + '<style>body{padding-top:108px}@media(max-width:640px){body{padding-top:100px}}</style>', 1)
-        html = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + header, html, count=1)
-        html = html.replace('</body>', NAV_JS + '</body>', 1)
-        out = os.path.join(ROOT, 'uz', page)
-        os.makedirs(out, exist_ok=True)
-        open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(html)
+        for lang in (LANGS if page in STANDALONE_EN else ['uz']):
+            name = 'index.en.html' if lang == 'en' else 'index.html'
+            html = open(os.path.join(ROOT, page, name), encoding='utf-8').read()
+            html = re.sub(r'<header class="top">.*?</header>', '', html, flags=re.S)
+            html = re.sub(r'<nav class="snav".*?</nav>', '', html, count=1, flags=re.S)  # the page's own bar: the site navbar replaces it
+            html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + NAV_CSS + '<style>body{padding-top:108px}@media(max-width:640px){body{padding-top:100px}}</style>', 1)
+            html = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + headers[lang], html, count=1)
+            js = NAV_JS
+            if page in STANDALONE_EN:
+                alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}/{l}/{page}/">\n' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}/uz/{page}/">\n'
+                html = html.replace('</head>', alt + NAV_SAME + '</head>', 1)
+                # the header is copied from /services/: mark this page as current instead
+                html = html.replace('<div class="nav__dd is-current">', '<div class="nav__dd">').replace(' aria-current="page"', '')
+                html = html.replace(f'<a href="/{lang}/{page}/">', f'<a href="/{lang}/{page}/" aria-current="page">')
+                js += '<script type="module" src="/js/i18n.js?v=20261110b"></script>\n'  # language switch (UZ / EN) in the navbar
+            html = html.replace('</body>', js + '</body>', 1)
+            out = os.path.join(ROOT, lang, page)
+            os.makedirs(out, exist_ok=True)
+            open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(html)
 
 def main():
     global SITEDATA
